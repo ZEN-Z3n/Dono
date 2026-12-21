@@ -1,0 +1,1709 @@
+<!doctype html>
+<html lang="hi-Latn" data-dono="pages">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<meta name="description" content="Review a two-person chat, see both perspectives and practise a kinder reply. Basic mode works offline without a login or API key.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='18' cy='20' r='16' fill='%236048cf'/%3E%3Ccircle cx='31' cy='28' r='15' fill='%23ff9974'/%3E%3C/svg%3E">
+<title>Dono · Conversation coach</title>
+<style>:root{color-scheme:light;--paper:#faf9f6;--ink:#27243c;--muted:#696779;--line:#e3e0e6;--purple:#6046cc;--wash:#efebfc;--deep:#443093;--red:#9d382d;--green:#206049}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.52 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}
+button,textarea,input,select{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button{border:0;background:transparent;font-size:.94rem;font-weight:600;border-radius:12px;padding:11px 16px;display:inline-flex;gap:9px;align-items:center;justify-content:center;line-height:1.4;cursor:pointer;transition:background .15s,box-shadow .15s,color .15s}
+button:hover{background:#ebe7f5}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #866bea;outline-offset:3px}
+button svg,.smallnote svg,.icon{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+.plain,.link{padding:7px;color:var(--muted);font-size:.9rem;border-radius:8px;gap:7px}
+.link,a{color:var(--purple)}
+.wide{width:min(1110px,91%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#fffefa}
+.head,nav,.row,.actions,.pager,.brand,.smallnote,.tabs,footer,.hero,.switcher{display:flex;align-items:center}
+.head{height:80px;display:grid;grid-template-columns:1fr auto 1fr}
+.brand{gap:7px;font-size:1.85rem;letter-spacing:-1.5px;font-weight:750}
+nav,.tabs{gap:16px;height:100%}
+nav button,.tabs button:not(.end){color:var(--muted);position:relative;border-radius:0;height:100%;padding:0 15px;font-size:1rem}
+nav button:hover,.tabs button:not(.end):hover{background:#f7f5fd}
+nav .selected,.tabs button.selected{color:var(--purple)}
+nav .selected:after,.tabs .selected:after{position:absolute;content:"";height:3px;background:var(--purple);border-radius:5px;inset:auto 5px -1px}
+.privacy{justify-self:end;font-size:.95rem;color:#4c4a60}
+.privacy svg{color:var(--purple)}
+.hero{justify-content:space-between;gap:15px;padding:34px 7px 34px 0}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font:normal clamp(2.55rem,5vw,4.5rem)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+em{color:var(--purple);font-weight:400}
+.hero p,.title p{color:var(--muted);font-size:1.09rem;margin-top:12px;max-width:680px}
+.mascots{width:29%;max-height:143px;flex:none}
+h2{font-size:1.32rem;letter-spacing:-.035em;line-height:1.3;font-weight:650}
+h3{font-size:1.03rem;letter-spacing:-.01em}
+.workspace{display:grid;grid-template-columns:1.65fr 1fr;gap:24px;align-items:stretch}
+.card{border:1px solid var(--line);border-radius:23px;background:white;box-shadow:0 4px 14px #30225404,0 1px 2px #30225403;min-width:0}
+.pad,.panel{padding:24px 27px}
+.editor,.editor .pad,.sample,#pastePane{display:flex;flex-direction:column}
+.editor .pad,#pastePane{flex:1}
+.tabs{height:67px;gap:13px;border-bottom:1px solid var(--line);padding:0 22px}
+.tabs button:not(.end){padding:0 10px}
+.end{margin-left:auto}
+.row,.actions,.smallnote{gap:10px}
+.spread,footer{justify-content:space-between}
+label,.label{font-weight:600;font-size:1rem}
+textarea,input[type=text],select{padding:14px 16px;border:1.4px solid #dcd9e3;display:block;border-radius:13px;background:#fdfdfd;width:100%;margin:9px 0;min-width:0;outline:none;line-height:1.6;resize:vertical}
+textarea::placeholder,input::placeholder{color:#888498;opacity:1}
+textarea:focus,input:focus,select:focus{border-color:#8068df;box-shadow:0 0 0 3px #6c50ce17}
+#chat{min-height:207px;flex:1;line-height:1.75;padding:16px 18px}
+.micro,footer,.smallnote{font-size:.87rem;color:var(--muted);line-height:1.45}
+#count{flex-shrink:0}
+.actions{margin-top:23px;flex-wrap:wrap}
+.grow{flex:1}
+.primary,.outline,.sampleAction{min-height:49px}
+.primary{background:var(--purple);color:white;box-shadow:0 2px 3px #33217322}
+.primary:hover{background:#4d36ac}
+.outline{border:1.3px solid #ccc3ee;color:#5741b6;background:#fcfbff}
+.outline:hover{background:#f0ecff}
+.smallnote{gap:7px;margin-top:16px;align-items:flex-start}
+.smallnote svg,footer svg{width:16px;height:16px;margin-top:2px}
+.sample{background:#f0edfb;border-color:#e2dcf6;padding:25px 26px;position:relative}
+.pager{gap:8px}
+.pager button{width:33px;height:33px;border:1px solid #d6cfee;background:#faf9ff;padding:0;border-radius:50%;color:#574891}
+.pager button:hover{background:#dfd7fa}
+.sampleTitle{font-weight:500;font-size:.92rem;margin:6px 0 16px;color:#62568c}
+#dots{display:flex;gap:4px}
+#dots span{width:6px;height:6px;border-radius:50%;background:#ccc4e5}
+#dots .active{background:#7358da}
+#example{display:flex;flex-direction:column;gap:11px;flex:1;justify-content:center;margin:3px 0 20px}
+.bubble{display:flex;flex-direction:column;align-items:flex-start;align-self:flex-start;max-width:90%}
+.bubble.right{align-items:flex-end;align-self:flex-end}
+.bubble b{font-weight:650;font-size:.87rem;color:#6149bc;margin:0 6px 4px}
+.bubble.right b{color:#984a33}
+.bubble p{padding:11px 15px;background:#fff;border-radius:4px 16px 16px 16px;box-shadow:0 1px 3px #3022540b;line-height:1.45}
+.bubble.right p{background:#ffddcf;border-radius:16px 4px 16px 16px}
+.sampleAction{width:100%;background:transparent;border:1.35px solid #c7bbea;color:#5039ab}
+.sampleAction:hover{background:#e5ddfc}
+footer{border-top:1px solid var(--line);margin:29px 0;padding:16px 0 12px}
+footer button{max-width:64%}
+#voicePane .actions{margin:13px 0 17px}
+#voicePane label{display:block;margin-top:12px}
+#voicePane .row label{margin:0}
+audio{width:100%;height:44px}
+#levels{padding:7px 0}
+.error,.caution{font-size:.94rem;background:#fff0eb;color:var(--red);padding:13px 15px;border-radius:12px;margin-top:14px;overflow-wrap:anywhere}
+dialog{border:none;width:min(485px,94vw);border-radius:21px;padding:26px 28px;background:white;color:inherit;max-height:90dvh;box-shadow:0 15px 90px #291c462d}
+dialog::backdrop{background:#18162c6b;backdrop-filter:blur(3px)}
+dialog p{margin:14px 0}
+dialog label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;background:#f7f6fc;margin:9px 0;padding:12px;border-radius:10px;overflow-wrap:anywhere;font-size:.95rem}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--purple);flex:none}
+dialog button.primary{width:100%;margin-top:13px}
+code{overflow-wrap:anywhere;background:#f4f1f9;border-radius:4px;padding:2px 4px;font-size:.95em}
+dialog pre{max-height:170px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;font:inherit;font-size:.93rem}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:8;background:#282341;color:white;border-radius:13px;padding:13px 19px;box-shadow:0 4px 20px #20142d26;max-width:94%;width:max-content;overflow-wrap:anywhere}
+.title{padding:35px 0 25px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.title h1{font-size:clamp(2.3rem,4vw,3.6rem)}
+.switcher{background:#eeebf4;border-radius:14px;padding:5px;gap:4px;width:fit-content;max-width:100%;margin-bottom:22px}
+.switcher button{padding:10px 20px;overflow-wrap:anywhere;min-width:0}
+.switcher .selected{background:#fff;box-shadow:0 1px 4px #32244b18;color:var(--purple)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.stack{display:grid;gap:17px;min-width:0;align-content:start;grid-template-columns:minmax(0,1fr)}
+.panel h2+.micro,.panel p+p,.panel h3+p,.panel h2+p{margin-top:7px}
+.lilac{background:var(--wash);border-color:#e5defa}
+.peach{background:#fff0e9;border-color:#f5ded2}
+.portrait{border:1px solid var(--line);text-align:left}
+.portrait .row{flex-wrap:wrap}
+.quote{padding:14px 17px;border-left:3px solid #9480dd;background:#f7f5fb;border-radius:0 11px 11px 0;overflow-wrap:anywhere}
+.lilac .quote,.peach .quote{background:#ffffffab}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;gap:6px}
+.stats div{border-right:1px solid var(--line);padding-right:4px;display:flex;flex-direction:column}
+.stats div:last-child{border:none}
+.stats strong{font-size:1.68rem;font-weight:600;line-height:1.2}
+.stats span{font-size:.87rem;color:var(--muted);margin-top:4px}
+.good{color:var(--green);background:#e0f4e9}.risk{color:var(--red);background:#ffede6}.topic{color:var(--deep);background:#ede8fc}
+.stats strong.risk,.stats strong.good{background:none}
+.tag{display:inline-block;font-size:.85rem;font-weight:600;border-radius:8px;padding:4px 9px;margin:5px 4px 0 0;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.panel .actions{margin-top:8px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+details p{margin:10px 0 4px}
+summary .micro{font-weight:400}
+.logs{max-height:570px;overflow:auto}
+.thread{display:flex;flex-direction:column;gap:15px;max-height:445px;overflow:auto;padding:2px 3px 12px}
+.thread p{background:#f3f1fc;white-space:pre-line}
+#practice .workspace{grid-template-columns:1fr 1.7fr;align-items:start}
+#entry{min-height:106px}
+.tinyline{line-height:1.4;color:var(--muted);font-size:.88rem;margin-top:10px}
+@media(max-width:960px){
+ .wide{width:94%}.workspace{gap:16px;grid-template-columns:1.42fr 1fr}
+ .tabs{padding:0 12px;gap:6px}.pad,.panel,.sample{padding:20px}
+ .hero p{font-size:1rem}.tabs button:not(.end){padding:0 7px;font-size:.94rem}
+ nav{gap:3px}nav button{padding:0 11px}.hero{padding:30px 0}
+}
+@media(max-width:780px){
+ .wide{width:92%}.workspace,.grid2,#practice .workspace{grid-template-columns:100%}
+ .head{grid-template-columns:1fr 1fr;grid-template-rows:61px 47px;height:auto}
+ .brand{font-size:1.62rem}.brand svg{width:37px}
+ nav{grid-row:2;grid-column:1/-1;justify-content:space-around}
+ nav button{font-size:.95rem;gap:6px}
+ .hero{align-items:flex-start;position:relative;padding:26px 0 22px}
+ .hero h1{font-size:clamp(2.35rem,7vw,3.15rem);max-width:70%;letter-spacing:-.05em}
+ .mascots{position:absolute;right:0;top:23px;width:31%}
+ .sample{padding:22px}.bubble{max-width:86%}
+ .pad,.panel{padding:18px}.hero p{font-size:1rem;line-height:1.45;margin-top:11px}
+ #chat{min-height:185px;padding:12px}.tabs{height:58px}
+ .actions{margin-top:18px}.switcher{width:100%}.switcher button{flex:1;padding:9px 6px}
+ .title{padding:24px 0 16px}.title p{font-size:1rem}.title .actions{margin:0}
+ .stats strong{font-size:1.45rem}footer{margin-top:20px}
+}
+@media(max-width:540px){
+ .hero h1 em{display:block}.mascots{top:38px;width:38%}
+ .head{grid-template-rows:55px 43px}
+ .tabs{padding:0 8px;gap:2px}.tabs button:not(.end),nav button,.plain,.link{font-size:.88rem;gap:5px;padding-left:6px;padding-right:6px}
+ .tabs button svg,nav button svg{width:17px}
+ .actions{gap:7px}.actions button{font-size:.9rem;padding:10px;gap:5px}
+ .pad,.panel{padding:16px}.card{border-radius:17px}
+ .micro,.smallnote,footer{font-size:.82rem}
+ .row label{font-size:.94rem}
+ #format{max-width:67%}
+ .stats span{font-size:.81rem}
+}
+@media(max-width:370px){
+ .tabs .end svg,nav svg,#buttons button svg{display:none}
+ .hero h1{font-size:2rem}
+ .pad,.panel{padding:12px}
+ .row{flex-wrap:wrap}
+}
+.preferences{display:flex;align-items:center;justify-self:end;gap:6px}
+.preferences select,#side{padding:8px 12px;width:auto;border-radius:10px;font-size:.92rem;color:var(--deep);font-weight:600;background:#f4f1ff;cursor:pointer}
+.preferences label{font-size:.88rem;color:var(--muted)}
+nav{gap:3px}nav button{padding-inline:13px}
+.tabs{gap:9px;padding-inline:14px}
+.tabs button:not(.end){padding-inline:9px}
+.drop{min-height:265px;border:1.5px dashed #c2b3f0;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;padding:26px 14px;background:#faf8ff}
+.drop .icon{width:36px;height:36px;color:var(--purple);margin-bottom:9px}
+.drop p{font-size:.92rem;color:var(--muted)}
+#cropCanvas{display:block;max-width:100%;max-height:345px;width:auto;margin:12px auto 5px;border-radius:6px;touch-action:none;cursor:crosshair}
+#cropEditor{margin:14px 0}
+#cropEditor details{margin:6px 0;font-size:.9rem;padding-top:7px}
+#cropEditor details summary{color:var(--muted)}
+#shotSource .row{flex-wrap:wrap}
+#imageStatus{margin:13px 0;min-height:20px}
+#imagePane .actions{margin-top:10px}
+.ranges{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.ranges label{font-size:.9rem;min-width:0}
+.ranges input{display:block;width:100%;accent-color:var(--purple)}
+.previewShot{display:block;max-height:32vh;max-width:100%;margin:10px auto;border:1px solid var(--line)}
+.liveGrid{align-items:start}
+.liveGrid textarea{margin:0}
+.liveGrid details textarea{margin-top:10px}
+.options{display:grid;gap:12px}
+.options label{display:flex;align-items:center;font-size:.96rem;gap:8px;font-weight:500}
+.proposal{align-items:flex-start;flex-direction:column;gap:6px;padding:16px 18px;background:white;border:1px solid #ddd6f6;font-size:1rem;font-weight:400;text-align:left;line-height:1.5}
+.proposal b{font-size:.87rem;color:var(--purple);font-weight:650}
+.proposal span{overflow-wrap:anywhere;max-width:100%}
+.proposal:hover{background:#fdfcff;border-color:#9d8de5}
+#liveSource .actions{margin-top:10px}
+.stop{background:#ffede6;color:#932d25}
+#liveStatus:empty,#draftTone:empty{display:none}
+#liveStatus,#draftTone{color:#51418b}
+#side{margin-left:8px}
+#imagePane:not([hidden]){display:flex;flex:1;flex-direction:column}
+#drop{flex:1}
+.sample{align-self:start;min-height:480px}
+#example{min-height:285px}
+@media(min-width:781px) and (max-width:1020px){
+ .langlabel,.tabs .end span{display:none}
+ nav button{font-size:.94rem;padding:0 7px}
+ .tabs{padding:0 7px;gap:4px}.tabs button:not(.end){padding:0 4px;font-size:.9rem;gap:5px}
+}
+@media(max-width:780px){
+ .sample{min-height:auto}
+ .head{grid-template-columns:auto 1fr}
+ .tabs{padding-inline:10px;gap:5px}
+ .tabs button:not(.end){padding-inline:7px}
+ nav button{padding-inline:7px}
+ .liveGrid{gap:15px}
+}
+@media(max-width:555px){
+ .tabs .end span,.langlabel,nav svg,.tabs button:not(.end) svg{display:none}
+ .tabs .end svg{display:block}
+ .tabs{padding:0 7px;gap:2px;justify-content:space-between}
+ .tabs button:not(.end){padding-inline:5px;font-size:.86rem}
+ .preferences select{font-size:.9rem;padding:6px 8px;max-width:125px}
+ .tabs .end{margin:0}.tabs button{gap:0}
+ nav{justify-content:space-between}nav button{font-size:.89rem;padding:0 5px}
+ .options label{font-size:.92rem}
+ #readShot,#cloudShot{font-size:.86rem;padding:9px}
+}
+@media(max-width:365px){
+ .tabs button:not(.end),nav button{font-size:.8rem;padding-inline:3px}
+ .tabs{padding-inline:3px}
+}
+#boardSwitch{margin:0}
+#board .title{align-items:center}
+#board .row{flex-wrap:wrap}
+#board .goalRow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#board .goalRow p{color:var(--deep)}
+.boardPerson{display:flex;flex-direction:column;min-width:0}
+.boardPerson .row>div:first-child{max-width:74%}
+.boardPerson h2{margin-top:4px;font-size:1.55rem}
+.boardPerson .outline{margin-top:10px;overflow-wrap:anywhere}
+.scoreBadge{width:66px;height:66px;display:flex;align-items:baseline;justify-content:center;color:var(--deep);background:var(--wash);border-radius:50%;font:600 1.9rem/66px "Segoe UI",sans-serif}
+.scoreBadge small{font-size:1rem;font-weight:400}
+.boardPerson:nth-child(2) .scoreBadge{background:#ffe5d9;color:#833f2b}
+.segments{display:flex;gap:5px;margin:19px 0}
+.segments span{height:8px;background:#efedf3;flex:1;border-radius:4px}
+.segments .filled{background:var(--purple)}
+.boardPerson:nth-child(2) .filled{background:#e58d69}
+.boardPerson summary small{float:right;font-size:1rem}
+.hit{color:#147753}.pending{color:var(--muted)}
+.boardEmpty,.emptyRanks{text-align:center;justify-items:center;max-width:700px;margin:12px auto}
+.boardEmpty{padding:40px 20px}
+.boardEmpty .icon{width:44px;height:44px;color:var(--purple)}
+.boardEmpty .row{justify-content:center}
+.boardEmpty p{max-width:470px;color:var(--muted)}
+#board .boardWorld{align-items:start}
+#boardMessage:empty{display:none}
+#board input[type="password"]{display:block;width:100%;padding:11px;font:inherit;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+#board #inviteEntry{flex:1;min-width:140px;margin:0;letter-spacing:.04em;font-family:Consolas,monospace}
+.inviteCard{background:#faf9ff;padding:16px 12px;text-align:center;border-radius:14px;border:1px dashed #cfc5ec}
+.inviteCard strong{display:block;font:600 1.38rem/1.7 Consolas,monospace;color:var(--purple);overflow-wrap:anywhere;letter-spacing:.04em}
+.boardTable{width:100%;border-spacing:0;text-align:left}
+.boardTable td,.boardTable th{padding:13px 9px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.boardTable th{font-weight:500;color:var(--muted);font-size:.9rem}
+.boardTable td:last-child,.boardTable th:last-child{text-align:right;white-space:nowrap}
+.myTeam{background:#f1edff;color:var(--deep);font-weight:600}
+#board .passcode{display:block;padding:10px;overflow-wrap:anywhere}
+#board .removePair{color:var(--red)}
+@media(min-width:781px) and (max-width:1100px){
+ .langlabel{display:none}
+ nav button{font-size:.91rem;gap:4px;padding-inline:7px}
+ nav button svg{width:16px;height:16px}
+ .head{grid-template-columns:auto 1fr auto}
+ nav{justify-self:center}
+}
+@media(min-width:781px) and (max-width:900px){
+ nav button svg{display:none}
+}
+@media(max-width:650px){
+ nav button svg{display:none}
+ nav button{font-size:.87rem;padding-inline:4px}
+ nav{overflow-x:auto}
+ .boardTable td,.boardTable th{font-size:.9rem;padding-inline:4px}
+}
+@media(max-width:445px){
+ .head{width:96%;grid-template-rows:55px auto}
+ nav{padding:0 0 1px;height:45px;white-space:nowrap;gap:0;justify-content:space-between}
+ nav button{font-size:.80rem;padding-inline:3px}
+ .boardTable td:last-child{padding-right:2px}
+ .scoreBadge{width:58px;height:58px;line-height:58px}
+}
+.footerLinks,.workNotice{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.footerLinks{justify-content:flex-end}
+.footerLinks button{max-width:none}
+.footerLinks a{font-weight:600}
+.workNotice{background:#fff7e5;color:#754119;border:1px solid #f4dcb1;border-radius:12px;padding:12px 15px;gap:6px 14px}
+.workNotice strong{font-size:.94rem}
+.workNotice span{font-size:.91rem}
+.featureDialog{margin-top:16px}
+.featureDialog h3{margin-top:18px}
+.featureDialog p{margin:5px 0 12px}
+.featureDialog .micro{line-height:1.55}
+button.limited:not(:disabled){border-style:dashed;border-width:1px}
+button.limited.primary{background:#faf9ff;border:1px dashed #a89ed0;color:#5741b6;box-shadow:none}
+button.limited:hover:not(:disabled){background:#eeeaff}
+#transcribe.limited{border-color:#cbbdea}
+#live:has(#shareOptions[hidden]) .liveGrid>div:first-child>article:first-child{order:2}
+#live:has(#shareOptions[hidden]) .liveGrid>div:first-child>article:nth-child(2){order:1}
+#live:has(#shareOptions[hidden]) .liveGrid>div:first-child{display:flex;flex-direction:column}
+#live:has(#shareOptions[hidden]) #connectPanel>p:first-child{display:none}
+#live:has(#shareOptions[hidden]) .liveGrid>div:first-child>article{width:100%}
+@media(max-width:650px){
+ footer{flex-wrap:wrap;gap:14px}
+ .footerLinks{width:100%;justify-content:space-between}
+ .tabs button,.tabs button:not(.end){min-height:44px}
+ .workspace,.grid2{min-width:0}
+ #live .liveGrid>div:first-child>article{order:initial}
+}
+@media(max-width:375px){
+ .tabs button:not(.end){font-size:.82rem}
+ nav{justify-content:flex-start;overflow:auto}
+ .primary,.outline{min-height:44px}
+}</style>
+</head>
+<body>
+<header><div class="wide head">
+  <div class="brand"><svg width="45" height="38" viewBox="0 0 46 40" aria-hidden="true"><path fill="#6650d6" d="M15 3C6 3 1 8 1 16c0 4 2 7 5 10l-1 8 9-5c9 1 17-4 17-13S23 3 15 3Z"/><path fill="#ff9874" d="M31 10c8 0 14 5 14 13 0 4-2 8-6 10l1 6-8-4C22 36 16 30 16 23S22 10 31 10Z"/><path fill="#392e78" d="M30 10c3 8-2 17-12 19-6-9 2-18 12-19Z"/></svg>Dono</div>
+  <nav aria-label="Main"><button data-view="input" class="selected"><i data-icon="message"></i>Chat</button><button data-view="live"><i data-icon="live"></i>Live reply</button><button data-view="insights"><i data-icon="chart"></i>Insights</button><button data-view="practice"><i data-icon="target"></i>Practice</button><button data-view="board"><i data-icon="cup"></i>Leaderboard</button></nav>
+  <div class="preferences"><label for="language" class="langlabel">Reply in</label><select id="language" aria-label="Coach and reply language" title="Coach and reply language">
+   <option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="banglish">Banglish</option>
+  </select><button class="plain privacy" id="privacy" aria-label="Privacy"><i data-icon="shield"></i></button></div>
+</div></header>
+<main class="wide">
+<section id="input">
+ <div class="hero">
+ <div><h1>Ek chat, <em>do nazariye.</em></h1>
+ <p>Samjho kis baat se tension badhi aur agli baar kya keh sakte ho.</p></div>
+ <svg viewBox="0 0 330 146" class="mascots" role="img" aria-label="Two friendly speech bubbles listening to each other">
+ <g stroke="#312a4b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M8 75l9 -1m-7 -13 9 4m-1 -17 7 8m273-31-4 8m16 2-9 5m13 8h-10" fill="none"/>
+ <path d="M82 103q-2 14-11 23l-11-1q-11-2-11 5 0 6 24 4 10-7 15-25m30-6q2 18 9 23 19-1 17 6-1 5-21 2-13-6-14-24M219 96q1 16-9 28-14-2-16 5 0 6 20 3 12-10 13-27m32-7q4 19 16 24 16-5 17 2 0 5-18 7-16-6-22-28" fill="#312a4b"/>
+ <path d="M67 36C32 39 20 63 28 85c5 13 15 19 28 23l-5 15q14-2 28-12c31 2 64-1 72-29 8-24-12-43-35-46-16-3-34-2-49 0Z" fill="#b6a7ff"/>
+ <path d="M191 43q21-14 61-8c29 4 45 20 41 41q-2 17-21 26l4 14q-12-1-24-9c-33 3-63 3-76-17q-17-28 15-47Z" fill="#ffb398"/>
+ <g fill="#312a4b" stroke="none"><ellipse cx="95" cy="65" rx="3.4" ry="6.1"/><ellipse cx="121" cy="66" rx="3.4" ry="6.1"/><ellipse cx="198" cy="65" rx="3.3" ry="6"/><ellipse cx="225" cy="63" rx="3.3" ry="6"/></g>
+ <path d="M100 79q8 10 17-1m90-2q7 8 14-2" fill="none"/>
+ <path d="M56 78q-9 24-31 18m241-21q14 23 32 15M131 88q14 21 30 8m28-7q-9 18-26 7" fill="none" stroke-width="3.6"/>
+ <path d="M23 96l-6-5m8 5-8 2m281-8 7-7m-6 7 9 1" fill="none"/>
+ <path d="M162 38q-22-16-15-23 7-7 15 4 9-14 16-5 5 8-16 24Z" fill="#ff8664" stroke-width="2.2"/>
+ <path d="M77 76l-4 5m10-5-4 5m161-10-4 5m10-5-4 5" fill="none" stroke="#a65468" stroke-width="2"/>
+ <path d="M48 13q0 9-8 10 8 0 8 9 2-9 8-9-7-1-8-10Zm261 96q0 9-8 10 8 0 8 9 2-9 8-9-7-1-8-10Z" fill="#ffd677" stroke-width="1.8"/>
+ </g></svg>
+ </div>
+ <div class="workspace">
+  <div class="card editor">
+   <div class="tabs"><button id="textTab" class="selected"><i data-icon="message"></i>Paste chat</button><button id="imageTab"><i data-icon="image"></i>Screenshot</button><button id="voiceTab"><i data-icon="mic"></i>Voice note</button><button class="plain end" id="clear" aria-label="Clear"><i data-icon="trash"></i><span>Clear</span></button></div>
+   <div class="pad">
+    <div id="pastePane">
+     <div class="row spread"><label for="chat">Tumhari conversation</label><button class="link" id="import"><i data-icon="upload"></i>Import .txt</button></div>
+     <input type="file" hidden id="txtFile" accept=".txt,text/plain">
+     <textarea id="chat" dir="auto" spellcheck="false" autocomplete="off" placeholder="Har line par naam aur message likho…&#10;&#10;Mira: Tum badal gaye ho.&#10;Aarav: Aisa kyun laga?"></textarea>
+     <div class="row spread micro"><span id="format">Chat ya screenshot paste karo · Ctrl + V</span><span id="count">0 / 30,000</span></div>
+    </div>
+    <div id="imagePane" hidden>
+      <input type="file" id="picture" hidden accept="image/png,image/jpeg,image/webp">
+      <div id="drop" class="drop"><div><i data-icon="image"></i><h3>Paste a screenshot</h3><p>Ctrl + V ya drag &amp; drop · PNG, JPG, WebP</p></div><button class="outline" id="uploadShot">Choose image</button></div>
+      <div id="shotSource" hidden>
+        <div id="shotMount"></div>
+        <div class="row spread"><button id="readShot" class="outline">Read on Windows</button><button id="cloudShot" class="outline"><i data-icon="spark"></i>AI reading</button></div>
+        <p class="tinyline" id="imageStatus" role="status"></p>
+        <div class="row spread"><label for="reviewShot">Check speakers &amp; text</label><button class="link" id="reverse">Swap sides</button></div>
+        <textarea id="reviewShot" rows="5" spellcheck="false" autocomplete="off" placeholder="Partner: Tum badal gaye ho.&#10;Me: Aisa kyun laga?"></textarea>
+        <div class="actions"><button id="includeShot" class="primary">Add to chat</button><button id="shotReply" class="outline">Suggest reply</button><button class="plain" id="forgetShot">Remove</button></div>
+      </div>
+    </div>
+    <div id="voicePane" hidden>
+     <div class="row spread"><label for="speaker">Kiski awaaz hai?</label><span class="micro">Ek speaker per note</span></div>
+     <input type="text" id="speaker" list="speakers" maxlength="48" placeholder="Naam ya nickname" autocomplete="off"><datalist id="speakers"></datalist>
+     <input type="file" hidden id="audioFile" accept=".wav,.mp3,.mp4,.m4a,.webm,.ogg,.opus,.flac,.mpeg,.mpga,audio/*">
+     <div class="actions"><button id="uploadAudio" class="outline"><i data-icon="upload"></i>Upload audio</button><button class="outline" id="record"><i data-icon="mic"></i>Record</button><span class="micro" id="timer">Max 12 MB</span></div>
+     <div id="audioBox" hidden><audio controls id="player" preload="metadata"></audio><div class="micro" id="levels"></div><div class="row spread"><button id="transcribe" class="link"><i data-icon="spark"></i>AI transcript</button><button class="plain" id="removeAudio">Remove audio</button></div></div>
+     <label for="transcript">Transcript</label><textarea id="transcript" rows="3" placeholder="Audio sun kar likho ya AI transcript check karo…" spellcheck="false"></textarea>
+     <button class="primary" id="addNote"><i data-icon="plus"></i>Add to chat</button>
+    </div>
+    <div class="error" id="inputError" role="alert" hidden></div>
+    <div id="buttons">
+     <div class="actions"><button class="primary grow" id="analyze"><i data-icon="chart"></i>Analyse chat</button><button id="deep" class="outline grow"><i data-icon="spark"></i>AI analysis</button></div>
+     <div class="smallnote"><i data-icon="lock"></i><span>Basic check isi device par hota hai. Login ya API key ki zaroorat nahi hai.</span></div>
+    </div>
+   </div>
+  </div>
+  <aside class="sample card">
+   <div class="row spread"><h2>Example chat</h2><div class="pager"><button id="prev" aria-label="Previous example"><i data-icon="left"></i></button><button id="next" aria-label="Next example"><i data-icon="right"></i></button></div></div>
+   <div class="row sampleTitle"><span id="exampleName"></span><div id="dots"></div></div>
+   <div id="example" aria-live="polite"></div>
+   <button class="sampleAction" id="use"><i data-icon="copy"></i>Use this example</button>
+  </aside>
+ </div>
+</section>
+<section id="live" hidden>
+ <div class="title"><div><h1>Ab <em>kya bolun?</em></h1><p>Latest message se reply banao. Padh kar khud bhejo.</p></div><button class="outline" id="clearLive"><i data-icon="trash"></i>Clear live</button></div>
+ <div class="grid2 liveGrid">
+ <div class="stack">
+  <article class="card panel stack">
+    <div class="row spread"><h2>Live connection</h2><span class="tag topic" id="liveBadge">Off</span></div>
+    <div id="connectPanel" class="stack">
+     <p>WhatsApp, Instagram, Messenger ya kisi aur app ka chat tab ya window chuno. Dono aur chat ko side by side rakho.</p>
+     <p class="micro" id="ocrHint">Auto reading ke liye Windows par Start-Dono.cmd kholo. Text paste se bhi replies milenge.</p>
+     <div class="options" id="shareOptions"><label><input type="checkbox" id="shareA" autocomplete="off">Meri permission hai.</label><label><input type="checkbox" id="shareB" autocomplete="off">Doosre partner ki bhi permission hai.</label></div>
+     <button class="primary" id="connect"><i data-icon="live"></i>Share chat window</button>
+     <p class="micro">Sirf isi chat ko khula rakho. Koi login ya auto-send nahi. App badalne se pehle sharing stop karo.</p>
+    </div>
+    <div id="liveSource" hidden>
+      <div class="row spread"><button class="outline" id="pauseLive">Pause</button><button class="stop" id="stopLive"><i data-icon="stop"></i>Stop sharing</button></div>
+      <video id="stream" muted playsinline hidden></video>
+      <div id="liveMount"></div>
+      <label for="side">Partner ke messages</label><select id="side"><option value="left">Left side</option><option value="right">Right side</option></select>
+      <div class="actions"><button class="primary" id="follow">Start live reading</button><button class="link" id="oneFrame">Read once</button></div>
+      <p class="micro">Windows par selected area hi locally padha jaayega. Background mein reading pause hogi. Live session 10 min mein band hoga.</p>
+    </div>
+    <div id="liveStatus" class="micro" role="status"></div>
+  </article>
+  <article class="card panel stack">
+   <div class="row spread"><label for="incoming">Partner ka latest message</label><button class="link" id="exampleLive">Try example</button></div>
+   <textarea id="incoming" maxlength="2500" rows="3" autocomplete="off" spellcheck="false" placeholder="Tum badal gaye ho…"></textarea>
+   <details><summary>Context add karo <span class="micro">· optional for AI</span></summary><textarea rows="3" id="background" maxlength="5000" spellcheck="false" autocomplete="off" placeholder="Sirf relevant baat likho."></textarea></details>
+   <p class="micro">Message edit karte hi auto reading pause hogi. Check kar lo ki yeh partner ka hi message hai.</p>
+  </article>
+ </div>
+ <div class="stack">
+  <article class="card panel lilac stack">
+   <div class="row spread"><h2>Reply options</h2><span id="replyMode" class="tag topic">Basic</span></div>
+   <div class="stack" id="suggestions" aria-live="polite"></div>
+   <button class="primary" id="smartReplies"><i data-icon="spark"></i>Ask AI for replies</button>
+   <p class="micro">Basic suggestions isi device par bante hain. AI ko sirf tumhara reviewed text aur optional context dono ki permission se jaata hai.</p>
+  </article>
+  <article class="card panel stack"><label for="chosen">Your draft</label>
+   <textarea rows="3" maxlength="2500" id="chosen" autocomplete="off" spellcheck="false" placeholder="Ek suggestion chuno ya apna reply likho…"></textarea>
+   <span id="draftTone" class="micro"></span>
+   <button id="copyReply" class="outline"><i data-icon="copy"></i>Copy reply</button>
+  </article>
+ </div>
+ </div>
+</section>
+<div id="cropHome" hidden><div id="cropEditor">
+  <p class="micro" id="cropHelp">Drag karke sirf message bubbles select karo. Dono taraf ke bubbles rakho, baaki naam aur details hatao.</p>
+  <canvas id="cropCanvas" aria-label="Drag to select the message area"></canvas>
+  <div class="row spread"><button id="resetCrop" class="link">Reset crop</button><span class="micro" id="region"></span></div>
+  <details><summary>Crop controls</summary><div class="ranges">
+    <label>Left<input type="range" id="leftEdge" value="0" min="0" max="96"></label><label>Right<input type="range" id="rightEdge" value="100" min="4" max="100"></label>
+    <label>Top<input type="range" id="topEdge" value="0" min="0" max="96"></label><label>Bottom<input type="range" id="bottomEdge" value="100" min="4" max="100"></label>
+  </div></details>
+</div></div>
+<section id="insights" hidden></section>
+<section id="practice" hidden></section>
+<section id="board" hidden>
+ <div class="title"><div><h1>Growing <em>together.</em></h1><p>Apni conversation se seekho. Ek team ki tarah practice karo.</p></div>
+ <div class="switcher" id="boardSwitch"><button id="pairTab" class="selected">Private</button><button id="worldTab">Worldwide</button></div></div>
+ <div id="boardBody"></div>
+</section>
+<footer><span id="languageHint">Coach &amp; replies · Hinglish</span><div class="footerLinks"><a id="openRepo" hidden target="_blank" rel="noopener noreferrer">GitHub</a><a id="saveOffline" hidden download="Dono.html" href="./index.html">Download offline</a><button class="plain" id="setup"><i data-icon="settings"></i><span id="status">Feature guide</span></button></div></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="row spread"><h2 id="modalTitle"></h2><button id="close" class="plain" aria-label="Close"><i data-icon="x"></i></button></div><div id="modalBody"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script>'use strict';
+const Dono = (() => {
+  const samples = [
+    {title:"Late replies", chat:`Mira: Tum badal gaye ho. Aaj bhi mere message ka reply nahi aaya.
+Aarav: Yaar, bak bak band karo. Meeting mein tha.
+Mira: Mujhe bura laga. Bas ek chhota sa update chahiye tha.
+Aarav: Sorry, aise nahi bolna tha. Agli baar busy hua toh message kar dunga.
+Mira: Thank you. Kya hum raat ko call kar sakte hain?`},
+    {title:"Thoda space", chat:`Kabir: We need to talk. Abhi call karo!
+Riya: I feel overwhelmed. Mujhe thoda time chahiye.
+Kabir: You always run away. Tumhe meri parwah hi nahi hai.
+Riya: Main abhi break chahti hoon. 8 baje call karein?
+Kabir: Okay, I understand. 8 baje baat karte hain.`},
+    {title:"Trust", chat:`Aadi: Agar pyaar hai toh password do.
+Noor: Password private hai. Mujhe uncomfortable lag raha hai.
+Aadi: Tum hamesha kuch chhupati ho.
+Noor: Mujhe trust chahiye. Kya hum uss baat pe discuss kar sakte hain jo tumhe pareshaan kar rahi hai?`}
+  ];
+  const clean = x=>x.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,"").trim();
+  function parse(input) {
+    const names=[], lines=[], errors=[];
+    if(input.length>30000) errors.push("30,000 characters tak ka ek hissa chuno.");
+    const rows=clean(input).split(/\r?\n/);
+    rows.forEach((row,i)=>{
+      let v=clean(row);
+      if(!v) return;
+      v=v.replace(/^(?:\[\d[^\]]{2,55}\]\s*|\d{1,4}[\/.\-]\d{1,2}[\/.\-]\d{1,4},?\s+\d{1,2}:\d\d(?::\d\d)?(?:\s*[ap]\.?m\.?)?\s*[-–]\s*|\d{1,2}:\d\d(?:\s*[ap]m)?\s*[-–]\s*)/i,"");
+      if(/^(?:messages and calls are end-to-end encrypted|you created group|you blocked this contact)/i.test(v))return;
+      const m=v.match(/^([^:\n]{1,48})\s*:\s*(.+)$/u);
+      if(!m || !clean(m[1]) || !clean(m[2]) || /^https?$/i.test(clean(m[1]))) {
+        if(errors.length<2)errors.push(`Line ${i+1} ko “Naam: message” format mein likho.`);
+        return;
+      }
+      if(/^(?:<media omitted>|this message was deleted|<attached:.*>)$/i.test(clean(m[2])))return;
+      const name=clean(m[1]),key=name.toLowerCase();
+      let who=names.findIndex(n=>n.toLowerCase()===key);
+      if(who<0)who=names.push(name)-1;
+      lines.push({who,text:clean(m[2]),id:lines.length+1});
+    });
+    if(names.length>2) errors.unshift("Sirf do logon ki chat rakho. Teen ya zyada naam mile.");
+    if(names.length<2 && errors.length===0)errors.push("Dono ki kam se kam ek-ek line chahiye.");
+    if(lines.length>200) errors.unshift("200 se kam messages ka ek hissa chuno.");
+    return {names,lines,errors};
+  }
+  // The quick check only detects visible wording. Its counts are per message.
+  const rules=[
+    ["threat","Dhamki","risk",/\b(?:maar (?:dalunga|dunga|dungi|dalungi|doonga)|jaan se maar|thappad (?:mar|maar)|kill you|hurt you if|hit you|beat you up|(?:photos?|pics?|video|nudes?) (?:viral|leak|public)|leak your|i['’]?ll ruin you)\b|मार दूँगा|मार दूंगा|মেরে ফেল/iu,
+      "Is line mein dhamki jaise shabd hain. Agar yeh real threat hai toh argument rokna aur safe rehna pehle aata hai.",
+      "Main yeh baat yahin rok raha hoon. Dhamki dena galat hai."],
+    ["control","Dabav","risk",/\b(?:password (?:do|de|bhej|batao)|send (?:me )?your (?:password|live location)|prove (?:that )?you love me|agar (?:mujhse )?(?:pyaar|pyar).*?(?:toh?|then) |live location bhej|if you (?:really )?love me[,]? (?:then |you['’]?ll |give |send ))/i,
+      "Pyaar ki shart ya private access ki demand se mana karne ki jagah kam ho sakti hai.",
+      "Mujhe insecurity ho rahi hai. Tumhari privacy ka respect hai. Kya hum iski wajah par baat kar sakte hain?"],
+    ["insult","Gaali / insult","risk",/\b(?:ch[uoo]+tiy[ae]+|ch[uoo]+tiye|bhosd\w*|bhench\w*|behench\w*|madarch\w*|mc|bc|bkl|gand[uú]|haram[kz]\w*|kam[i]+n[ae]|kutt[aiye]+|saal[ae]|stupid|idiot|loser|moron|bitch|asshole|dumbass|fuck(?:ing)? (?:you|off|idiot)|worthless|bewak[oou]+f|pagal(?: hai| ho)?|boka ?choda|balchoda)\b|चूतिय|साला|बेवकूफ|पागल|বোকাচোদা|গাধা/iu,
+      "Ye shabd insult ki tarah lag sakte hain. Dekho kis ko bole gaye, aur kya ye kisi aur ki baat quote kar rahe the.",
+      "Mujhe gussa aa raha hai. Main bura bolne se pehle rukna chahta hoon. Thodi der baad baat karein?"],
+    ["dismiss","Baat kaatna","risk",/\b(?:bak\s*bak|bakwas|bakwaas|chup (?:kar|ho|rah)|shut (?:the \w+ )?up|drama (?:band|mat|kar)|stop (?:your )?drama|overreact(?:ing)?|i don['’]?t care|mujhe (?:koi )?far[aqk]+ nahi padta|faltu (?:ki )?baat|who cares)\b|बकबक|चुप कर|বকবক|চুপ কর/i,
+      "Baat ko side karne se doosre ko lag sakta hai ki tum sunna hi nahi chahte. Break ki zarurat seedhe bolo.",
+      "Abhi mera dhyaan bat raha hai. Tumhari baat important hai. 20 minute baad araam se sunoon?"],
+    ["blame","General blame","risk",/\b(?:(?:tum|tu|aap|tumi)\s+(?:toh? |bilkul |bahut |bohot |kitn[aei] |ekdum |hi )?(?:badal (?:g[aey]+[iyea]*|gye|gayi|gyi)|hamesha|har baar|kabhi (?:bhi )?(?:nahi|nhi|nai)|sob somoy|bodle)|tumhe (?:meri )?(?:parwah|fikar|fikr|kadar)(?: hi)? (?:nahi|nhi)|you(?:['’]ve| have)? (?:always|never|changed|don['’]?t care)|sab tumhari galti|all your fault)\b|तुम बदल|तुम हमेशा|তুমি বদলে|তুমি সবসময়/i,
+      "Ek incident ko poore insaan se jod diya gaya ho sakta hai. Kya hua aur uska tum par kya asar hua, woh batao.",
+      "Mujhe humare beech thodi doori lag rahi hai. Kya hum ek specific baat discuss kar sakte hain?"],
+    ["demand","Turant demand","risk",/\b(?:abhi (?:ke abhi )?(?:call|reply|phone) (?:karo|kar|do)|answer me now|reply right now)\b/i,
+      "Turant response ka pressure ho sakta hai. Saamne wale se poochho ki kab time hai.",
+      "Mujhe baat karni hai. Tumhare liye kab theek rahega?"],
+    ["sorry","Maafi","good",/\b(?:sorry|my bad|my fault|meri galti|maaf (?:kar|kardo)|galat bola|i apologiz[es]?)\b|माफ़|माफ कर|দুঃখিত/i,
+      "Maafi ki koshish dikhi. Uske saath ek concrete change jodna helpful ho sakta hai.",
+      "Maine jo kaha uske liye sorry. Agli baar gusse mein bolne se pehle rukunga."],
+    ["listen","Sunna aur respect","good",/\b(?:thank(?:s| you)|shukriya|samajh (?:gaya|gyi|gayi|raha|rahi)|i (?:understand|hear you|respect)|i['’]?m listening|tumhari baat important|sun raha|sun rahi|theek keh|you['’]?re right)\b|समझ ग|ধন্যবাদ|বুঝতে পার/i,
+      "Yahan acknowledgement dikha. Jo samjha hai, use apne words mein repeat karke check karo.",
+      "Mujhe lag raha hai iss baat se tumhe hurt hua. Kya maine sahi samjha?"],
+    ["feel","Feeling batana","good",/\b(?:mujhe (?:bura|dukh|hurt|gussa|dar|akela|insecure|uncomfortable|anxiety|tension|udaas|pareshan)|i feel|i felt|i miss|i was hurt|amar kharap|mujhe .{0,22}(?:chahiye|lag rahi hai))\b|मुझे बुरा|খারাপ লাগ/i,
+      "Apni feeling ya zarurat saamne rakhi. Ek chhoti request se baat aur clear ho sakti hai.",
+      "Isse mujhe bura laga. Jab tum free ho, kya hum is par baat kar sakte hain?"],
+    ["ask","Milkar solution","good",/\b(?:kya (?:hum|ham)|can we|could we|would you|kaise (?:kar|help)|kab (?:theek|sahi|free)|agli baar|next time|baad (?:mein )?(?:baat|call)|baje (?:baat|call)|break le|let['’]?s talk|can i|kya main)\b|क्या हम|আমরা কি/i,
+      "Ek option ya next step saamne rakha. Doosre ko time badalne ya mana karne ki jagah do.",
+      "Kya ye time theek hai, ya tum koi aur time suggest karna chahoge?"]
+  ].map(([id,label,type,rx,why,rewrite])=>({id,label,type,rx,why,rewrite}));
+  const topics=[
+    ["Replies",/\b(?:text|repl(?:y|ies)|messages?|msg|seen|update|jawab|respond)\b|मैसेज|জবাব/i],
+    ["Time & calls",/\b(?:call|time|waqt|samay|late|phone|baje|busy|meeting|minutes?|min|free)\b|समय|সময়/i],
+    ["Space",/\b(?:space|break|pause|akele|akela|alone|overwhelmed|baad mein|thodi der|thoda time)\b/i],
+    ["Trust & privacy",/\b(?:trust|bharosa|shak|suspicious|doubt|private|privacy|password|location|vishwas|yakeen|insecurity)\b|भरोसा|বিশ্বাস/i],
+    ["Closeness",/\b(?:miss|pyaar|pyar|care|attention|parwah|fikr|love|doori|saath|distance)\b|प्यार|ভালোবাস/i],
+    ["Respect",/\b(?:respect|izzat|shout|gali|gaali|insult|tameez|tone|chillao|disrespect)\b/i],
+    ["Plans",/\b(?:plan|plans|promise|cancel|date|meet|milna|milne|trip)\b/i],
+    ["Family",/\b(?:family|mummy|papa|parents|gharwale|maa|mom|dad)\b/i]
+  ];
+  function inspect(text){
+    const s=text.normalize("NFKC").toLowerCase();
+    const tags=rules.filter(r=>r.rx.test(s) && !(r.id==="sorry"&&/(?:not|never) sorry|sorry (?:but|if you)/i.test(s)) && !(r.id==="listen"&&/don['’]?t understand|thanks for nothing/i.test(s)));
+    const toneByTag={threat:"Threatening",control:"Pressuring",insult:"Insulting",dismiss:"Dismissive",blame:"Accusing",demand:"Demanding",sorry:"Apologetic",listen:"Receptive",feel:"Open",ask:"Collaborative"};
+    const tone=toneByTag[tags[0]?.id] ||
+      (/\b(?:gussa|angry|irritated|frustrated)\b|😡|😤/.test(s)?"Frustrated":
+       /\b(?:hurt|sad|udas|udaas|dukhi|lonely|bura laga)\b|😔|😢/.test(s)?"Hurt":
+       /\b(?:love you|miss you|proud of you|take care)\b|❤|🥰/.test(s)?"Warm":
+       /[!?]{3,}/.test(s)?"Emphatic":s.endsWith("?")?"Questioning":"Unclear");
+    return {tags,tone,risk:tags.some(t=>t.type==="risk"),good:tags.some(t=>t.type==="good"),topics:topics.filter(([,rx])=>rx.test(s)).map(([name])=>name)};
+  }
+  function insight(m){
+    let main=m.tags[0],reply=m.topics.includes("Replies");
+    if(!main)return {why:"Is line ka tone sirf words se clear nahi hai. Baat ka context dono se check karo.",rewrite:"Tumhara matlab thoda aur samjhaoge? Main confirm karna chahta hoon."};
+    if(main.id==="blame" && reply)return {...main,rewrite:"Aaj reply nahi mila toh mujhe bura laga. Busy ho toh kya ek chhota update de sakte ho?"};
+    return main;
+  }
+  function perspective(p){
+    let ids=p.rows.flatMap(m=>m.tags.map(t=>t.id));
+    if(ids.includes("threat"))return ["Dhamki ke shabdon ko seriously lo. Unke peeche koi khaas motive assume karna zaroori nahi hai.","Abhi safe rehne ke liye mujhe kya chahiye?"];
+    if(ids.includes("control"))return ["Ho sakta hai reassurance chahiye ho. Isse pressure daalna theek nahi ho jaata.","Privacy ka respect karte hue trust kaise banayein?"];
+    if(ids.includes("dismiss")||p.topics.includes("Space"))return ["Shayad us waqt break chahiye tha, ya baat samajhne mein dikkat hui. Wajah poochh kar check karo.","Abhi baat karne ka time hai ya thoda break chahiye?"];
+    if(p.topics.includes("Replies"))return ["Ho sakta hai reply ke timing ko lekar expectations alag hon. Ek message se interest ka pata nahi chalta.","Busy hone par kis tarah ka update theek lagega?"];
+    if(ids.includes("blame")||p.topics.includes("Closeness"))return ["Shayad koi khaas moment hurtful laga ho, ya pehle wali closeness miss ho rahi ho.","Kis moment par tumhe aisa laga?"];
+    if(ids.includes("insult"))return ["Frustration ek possibility hai. Wajah clear nahi hai aur insult ki zimmedari bolne wale ki hai.","Kya hum bina gaali ke issue par baat kar sakte hain?"];
+    if(ids.includes("sorry"))return ["Shayad baat sudhaarne ki koshish thi. Aage kya badlega ye poochhna useful hoga.","Agle time hum kya alag kar sakte hain?"];
+    return ["Motive samajhne ke liye aur context chahiye. Tone aur intention alag ho sakte hain.","Main kya samajh nahi paaya? Kya tum apne words mein bataoge?"];
+  }
+  function report(data){
+    const rows=data.lines.map(l=>({...l,...inspect(l.text)}));
+    const people=data.names.map((name,who)=>{
+      const own=rows.filter(l=>l.who===who),risky=own.filter(m=>m.risk),positive=own.filter(m=>m.good);
+      const focus=rules.map(t=>own.find(m=>m.tags.includes(t))).find(Boolean)||own[0];
+      const person={name,who,rows:own,risky,positive,focus,topics:[...new Set(own.flatMap(l=>l.topics))],abuse:own.filter(m=>m.tags.some(t=>t.id==="insult"))};
+      person.possible=perspective(person);
+      return person;
+    });
+    const shared=people[0].topics.filter(t=>people[1].topics.includes(t));
+    return {people,rows,shared,danger:rows.some(m=>m.tags.some(t=>t.id==="threat"))};
+  }
+  function coach(text,original){
+    const m={...inspect(text),text};
+    const previous=original?.tags.find(t=>t.type==="risk");
+    if(m.tags.some(t=>t.id==="threat"))return "Dhamki wali line ko mat bhejo. Abhi conversation roko aur distance rakho. Gusse mein turant reply dena zaroori nahi hai.";
+    if(m.risk)return insight(m).why+" Ek option — “"+insight(m).rewrite+"”";
+    const changed=previous?"Pehle “"+previous.label+"” flag hua tha. Naye draft mein woh wording nahi mili. ":"";
+    if(m.good && text.includes("?"))return changed+"Tumne apni baat rakhi aur jawaab ki jagah bhi di. Ab ek baar check karo ki jo kaha woh sach mein tum kehna chahte ho.";
+    if(m.good)return changed+"Isme achha step dikha — "+m.tags[0].label.toLowerCase()+". End mein ek sawaal try karo, “Tumhare liye kya theek rahega?”";
+    if(previous?.id==="dismiss")return changed+"Ab batao ki tum kab dhyaan se sun sakte ho. Ek sawaal jodo, “Kis waqt baat karna theek rahega?”";
+    return changed+"Abhi feeling aur request clear nahi hain. Try karo, “Jab ___ hua toh mujhe ___ laga. Kya hum ___ kar sakte hain?”";
+  }
+  return {samples,parse,report,inspect,insight,coach};
+})();
+if(typeof module!=="undefined")module.exports=Dono;</script>
+<script>const languageNames={hinglish:"Hinglish",en:"English",hi:"हिन्दी",bn:"বাংলা",banglish:"Banglish"};
+function language(){return Object.hasOwn(languageNames,$("language").value)?$("language").value:"hinglish"}
+function multi(a,b,c,d,e){return [a,b,c,d,e][Object.keys(languageNames).indexOf(language())]}
+function exercisePrompt(){
+  return multi("Apne words mein wahi baat dobara bolo. Main tumhare draft par feedback dunga.","Try saying it again in your own words. I’ll give you feedback.","अपनी बात दोबारा लिखो। मैं तुम्हारे जवाब पर सुझाव दूँगा।","নিজের ভাষায় কথাটা আবার লেখো। তোমার উত্তরের ওপর পরামর্শ দেব।","Nijer bhashay kothata abar lekho. Tomar uttorer upor poramorsho debo.");
+}
+function coachWords(text,original){
+  if(language()==="hinglish")return Dono.coach(text,original);
+  const m=Dono.inspect(text);
+  if(m.tags.some(t=>t.id==="threat"))return multi("","Do not send a threat. Stop and step away.","धमकी मत भेजो। अभी बातचीत रोक दो।","হুমকি পাঠিও না। এখন কথা থামাও।","Humki pathio na. Ekhon kotha thamao.");
+  if(m.risk)return multi("","That may sound hurtful. Name the specific event instead. Try “I’m upset. Can we pause and talk later?”","यह बात चुभ सकती है। घटना साफ़ बताओ। जैसे, “मैं परेशान हूँ। थोड़ा रुककर बात करें?”","এভাবে বললে কষ্ট লাগতে পারে। কী ঘটেছে বলো। যেমন, “আমার মন খারাপ। একটু পরে কথা বলি?”","Ebhabe bolle koshto lagte pare. Ki ghoteche bolo. Jemon, “Amar mon kharap. Ektu pore kotha boli?”");
+  if(m.good||/[?？]/u.test(text))return multi("","You’ve left room for a response or shared a feeling. Check that the other person can say no.","तुमने अपनी बात रखी या जवाब की जगह दी। देखो कि सामने वाला मना भी कर सके।","তুমি নিজের কথা বলেছ বা উত্তরের জায়গা রেখেছ। ও যেন না-ও বলতে পারে।","Tumi nijer kotha bolechho ba uttorer jayga rekhechho. O jeno na-o bolte pare.");
+  return multi("","Give one example, explain how you felt and make one small request.","एक उदाहरण दो, अपनी भावना बताओ और एक छोटी सी बात पूछो।","একটা উদাহরণ দাও, কেমন লেগেছে বলো আর ছোট একটা অনুরোধ করো।","Ekta udahoron dao, kemon legechhe bolo ar chhoto ekta onurodh koro.");
+}
+function localSuggestions(raw){
+  const text=raw.toLowerCase(),m=Dono.inspect(text),has=id=>m.tags.some(t=>t.id===id);
+  if(has("threat")||/মেরে ফেল|जान से मार|मार डाल|খুন কর|mere felbo|mar dalunga|i will hurt you/.test(text))
+    return {urgent:true,advice:multi("Dhamki lag rahi hai. Reply karna zaroori nahi. Safety pe dhyaan do aur kisi trusted person se help lo.","This sounds threatening. You don’t owe a reply. Prioritize safety and seek trusted support.","धमकी लग रही है। जवाब देना ज़रूरी नहीं। सुरक्षित रहो और किसी भरोसेमंद से मदद लो।","হুমকি মনে হচ্ছে। উত্তর দেওয়া জরুরি নয়। নিরাপদে থাকো, বিশ্বাসযোগ্য কারও সাহায্য নাও।","Humki mone hochhe. Uttor deoa joruri noy. Nirapode thako, bishwasto karo sahajyo nao.")};
+  const sensitive=has("control")||/password|passcode|otp\b|পাসওয়ার্ড|पासवर्ड/.test(text);
+  const rude=has("insult")||has("dismiss")||/চুপ কর|বকবক|बकवास/.test(text);
+  const topic=sensitive?"privacy":rude?"respect":/badal|changed|bodle|बदल|বদলে/.test(text)?"change":/reply|seen|message|jawab|জবাব|উত্তর|রিপ্লাই|जवाब|मैसेज/.test(text)?"late":/space|break|পরে|একা|একটু সময়|बाद में|अकेल/.test(text)?"space":has("sorry")||/দুঃখিত|সরি|মাফ|মাপে|माफ/.test(text)?"sorry":/call|কল|ফোন|baat kar|কথা|बात कर/.test(text)?"call":/miss you|yaad aa|মিস কর|মনে পড়|याद आ/.test(text)?"miss":"default";
+  const rows={
+    change:multi("Tumhe aisa laga, ye samajhna mere liye important hai.|Kis baat se tumhe laga ki main badal gaya hoon?|Ek specific incident se shuru karein? Main bina blame ke baat karna chahta hoon.",
+    "I want to understand why things feel different to you.|When did you first feel that something had changed between us?|Can we talk about one moment at a time, without judging each other?",
+    "तुम्हें ऐसा क्यों लगा, ये समझना मेरे लिए ज़रूरी है।|किस बात से तुम्हें लगा कि मैं बदल गया हूँ?|एक बार में एक घटना पर बिना इल्ज़ाम लगाए बात करें?",
+    "তোমার কেন এমন মনে হচ্ছে সেটা বুঝতে চাই।|কোন মুহূর্তে মনে হল আমি বদলে গেছি?|একে অন্যকে দোষ না দিয়ে একটা ঘটনা নিয়ে কথা বলি?",
+    "Tomar keno emon mone hochhe seta bujhte chai.|Kokhon mone holo ami bodle gechhi?|Dosh na diye ekta ghotona niye kotha boli?"),
+    late:multi("Reply ka wait karna bura lag sakta hai. Tumhari baat sun raha hoon.|Tumhe ek chhota update chahiye tha ya thoda aur time saath mein?|Har baar turant reply mushkil hai. Dono ke liye kya workable rahega?",
+    "Waiting for a reply can be frustrating. I hear you.|Would a quick update help, or did you want more time together?|I can’t always reply right away. Can we find a rhythm that works for both of us?",
+    "जवाब का इंतज़ार बुरा लग सकता है। मैं सुन रहा हूँ।|तुम्हें बस एक छोटा सा अपडेट चाहिए था या साथ में और समय?|हर बार तुरंत जवाब देना मुश्किल है। हम दोनों के लिए क्या ठीक रहेगा?",
+    "উত্তরের অপেক্ষায় থাকলে খারাপ লাগতে পারে। আমি শুনছি।|ছোট একটা খবর চেয়েছিলে, নাকি একটু বেশি সময় একসঙ্গে?|সব সময় সঙ্গে সঙ্গে উত্তর দেওয়া কঠিন। দুজনের জন্য কী ঠিক হবে?",
+    "Uttorer opekkhay thakle kharap lagte pare. Ami shunchhi.|Chhoto ekta update chaichhile, naki aro shomoy ekshathe?|Shob shomoy sathe sathe reply deoa kothin. Dujoner jonno ki thik hobe?"),
+    respect:multi("Tumhari baat sunni hai, par ye shabd hurt kar rahe hain.|Kis baat par gussa aaya? Bina insult ke bata sakte ho?|Gaali ke saath baat continue nahi karunga. Thoda break lete hain.",
+    "I want to hear you, and those words hurt.|What upset you? Can you tell me without insulting me?|I’m pausing this conversation while there’s name-calling.",
+    "मैं तुम्हारी बात सुनना चाहता हूँ, पर ये शब्द चुभ रहे हैं।|किस बात पर गुस्सा आया? बिना गाली दिए बता सकते हो?|गाली के साथ बात आगे नहीं बढ़ेगी। अभी थोड़ा रुकते हैं।",
+    "তোমার কথা শুনতে চাই, তবে এই কথাগুলো কষ্ট দিচ্ছে।|কী নিয়ে রাগ হয়েছে? অপমান না করে বলবে?|গালাগাল চললে এখন কথা থামাব।",
+    "Tomar kotha shunte chai, tobe ei kothagulo koshto dichhe.|Ki niye rag hoyechhe? Opoman na kore bolbe?|Galagal cholle ekhon kotha thamabo."),
+    privacy:multi("Tumhari chinta sun sakta hoon. Private cheezein private rakhna chahta hoon.|Kaunsi baat se trust ko lekar doubt hua?|Main password ya private access share nahi karunga.",
+    "I can listen to your concern while keeping my privacy.|What made you feel unsure about trust here?|I won’t share passwords or private access.",
+    "तुम्हारी चिंता सुन सकता हूँ। मेरी निजता भी ज़रूरी है।|किस बात से भरोसे पर सवाल आया?|मैं पासवर्ड या निजी एक्सेस साझा नहीं करूँगा।",
+    "তোমার চিন্তার কথা শুনতে চাই। আমার গোপনীয়তাও জরুরি।|কী থেকে বিশ্বাস নিয়ে সন্দেহ হল?|আমি পাসওয়ার্ড বা ব্যক্তিগত অ্যাক্সেস দেব না।",
+    "Tomar chintar kotha shunte chai. Amar privacy-o joruri.|Ki theke bishwas niye shondeho holo?|Ami password ba personal access debo na."),
+    space:multi("Theek hai, thoda time le lo.|Baad mein tum khud baat karna chahoge?|Abhi pause karte hain. Jab dono ready honge tab baat karenge.",
+    "Okay, take the time you need.|Would you prefer to reach out when you feel ready?|Let’s pause until we’re both ready.",
+    "ठीक है, जितना समय चाहिए ले लो।|जब तैयार हो तब खुद बात करना चाहोगे?|दोनों तैयार हों तभी बात करेंगे।",
+    "ঠিক আছে, যতটা সময় লাগে নাও।|প্রস্তুত হলে তুমি নিজে থেকে জানাবে?|দুজনেই তৈরি হলে আবার কথা বলি।",
+    "Thik achhe, jotota shomoy lage nao.|Ready hole tumi nije theke janabe?|Dujonei ready hole abar kotha boli."),
+    sorry:multi("Sorry bolne ke liye thank you. Maine suna.|Aage hum kya alag kar sakte hain?|Mujhe thoda waqt chahiye. Baad mein baat karte hain.",
+    "Thank you for apologizing. I hear you.|What could we do differently next time?|I need some time before I’m ready to talk more.",
+    "माफ़ी माँगने के लिए शुक्रिया।|अगली बार हम क्या अलग कर सकते हैं?|मुझे थोड़ा समय चाहिए। बाद में बात करते हैं।",
+    "ক্ষমা চাওয়ার জন্য ধন্যবাদ।|পরের বার আমরা কী আলাদা করতে পারি?|আমার একটু সময় দরকার। পরে কথা বলি।",
+    "Khoma chawar jonno dhonnobad.|Porer bar amra ki alada korte pari?|Amar ektu shomoy dorkar. Pore kotha boli."),
+    call:multi("Haan, kya baat hai? Main sun raha hoon.|Call pe ya chat mein baat karna better lagega?|Kya hum dono ke liye ek convenient time choose karein?",
+    "What’s on your mind? I’m listening.|Would you rather talk on a call or over text?|Can we pick a time that works for both of us?",
+    "क्या बात है? मैं सुन रहा हूँ।|कॉल पर बात करें या मैसेज में?|दोनों के लिए सही समय चुन लें?",
+    "কী হয়েছে? আমি শুনছি।|ফোনে কথা বলবে, নাকি মেসেজে?|দুজনের সুবিধামতো একটা সময় ঠিক করি?",
+    "Ki hoyechhe? Ami shunchhi.|Phone e kotha bolbe, naki message e?|Dujoner subidhamoto ekta shomoy thik kori?"),
+    miss:multi("Ye sunna mere liye special hai.|Kuch der saath baat karein?|Abhi rush mein hoon, thodi der baad baat karein?",
+    "It means a lot that you told me.|Would you like to spend some time together soon?|Can we talk later when I can give you my attention?",
+    "तुमने ये बात कही, मेरे लिए ख़ास है।|कुछ देर साथ बात करें?|थोड़ी देर बाद आराम से बात करें?",
+    "তুমি বললে, ভালো লাগল।|একটু একসঙ্গে সময় কাটাব?|একটু পরে মন দিয়ে কথা বলি?",
+    "Tumi bolle, bhalo laglo.|Ektu ekshathe shomoy katabo?|Ektu pore mon diye kotha boli?"),
+    default:multi("Main sun raha hoon. Thoda aur bataoge?|Tum chahte ho main bas sunoon ya kuch suggest karoon?|Mujhe sochne ka thoda time chahiye. Baad mein baat karein?",
+    "I’m listening. Can you tell me a bit more?|Would you like me to listen, or help think it through?|I need a moment to think. Can we talk later?",
+    "मैं सुन रहा हूँ। थोड़ा और बताओगे?|तुम चाहते हो कि मैं बस सुनूँ या कोई सुझाव दूँ?|मुझे सोचने का थोड़ा समय चाहिए। बाद में बात करें?",
+    "আমি শুনছি। আরেকটু বলবে?|শুধু শুনব, নাকি একসঙ্গে ভাবব?|আমার একটু ভাবার সময় দরকার। পরে কথা বলি?",
+    "Ami shunchhi. Arektu bolbe?|Shudhu shunbo, naki eksathe bhabbo?|Amar ektu bhabar shomoy dorkar. Pore kotha boli?")
+  };
+  const [gentle,clarify,boundary]=rows[topic].split("|");
+  return {gentle,clarify,boundary,urgent:false};
+}
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons={
+cup:"M6 3h12v6a6 6 0 0 1-12 0V3ZM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5m-5 3v5M7 21h10",
+live:"M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 4a10 10 0 0 0 0 16M19 4a10 10 0 0 1 0 16M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0",
+image:"M3 4h18v16H3zM3 16l6-6 6 6 3-3 3 3M15 8h1",
+message:"M21 11a8 8 0 0 1-8 8H8l-5 3 1.5-6A8.5 8.5 0 0 1 11 3h2a8 8 0 0 1 8 8ZM8 9h8M8 13h5",
+chart:"M4 20v-6m5 6V5m6 15V10m5 10V3",
+target:"M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5m0 5 9-9m-5 1v4h4",
+shield:"M12 2 3.5 5v6c0 5 4.5 9 8.5 11 4-2 8.5-6 8.5-11V5L12 2Zm-4 9 3 3 5-5",
+mic:"M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-3 0h6",
+trash:"M3 6h18m-12 0V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",
+upload:"M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5",spark:"m10 3 2.3 7L19 12l-6.7 2.1L10 21l-2.2-6.9L1 12l6.8-2Zm9-1v6m-3-3h6",
+lock:"M5 10h14v11H5Zm3 0V7a4 4 0 0 1 8 0v3m-4 5v2",left:"m14 6-6 6 6 6",right:"m10 6 6 6-6 6",
+copy:"M8 8h13v13H8ZM3 16V3h13",x:"M6 6l12 12M6 18 18 6",plus:"M5 12h14m-7-7v14",
+settings:"M3 6h4m4 0h10M3 18h10m4 0h4M7 3h4v6H7Zm6 12h4v6h-4Z",stop:"M5 5h14v14H5Z"
+};
+const ico=id=>`<svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[id]}"/></svg>`;
+document.querySelectorAll("[data-icon]").forEach(n=>n.outerHTML=ico(n.dataset.icon));
+let current="input",sample=0,view=-1,person=0,report=null,ai=null,server=null;
+let historyBy=[[],[]],drafts=["",""],audio=null,request=null,toastTimer,voiceNotes=[];
+const configured=()=>server?.configured===true;
+const bubble=(name,body,right)=>`<div class="bubble ${right?"right":""}"><b>${esc(name)}</b><p>${esc(body)}</p></div>`;
+function toast(msg){
+  clearTimeout(toastTimer);$("toast").textContent=msg;$("toast").hidden=false;
+  toastTimer=setTimeout(()=>$("toast").hidden=true,4200);
+}
+function error(msg=""){
+  $("inputError").textContent=msg;$("inputError").hidden=!msg;
+}
+function show(title,html){
+  $("modalTitle").textContent=title;$("modalBody").innerHTML=html;
+  if(!$("modal").open)$("modal").showModal();
+}
+function dismiss(){
+  if(request)request.abort();
+  request=null;$("modal").close();$("modalBody").replaceChildren();
+}
+$("close").onclick=dismiss;
+$("modal").oncancel=e=>{e.preventDefault();dismiss()};
+function confirmAction(title,detail,label,callback){
+  show(title,`<p>${esc(detail)}</p><div class="row"><button id="cancel" class="outline grow">Cancel</button><button id="yes" class="primary grow">${esc(label)}</button></div>`);
+  $("cancel").onclick=dismiss;$("yes").onclick=()=>{dismiss();callback()};
+}
+$("privacy").onclick=()=>show("Privacy aur permission",`<p>Ek device par dono ke views khule hain. Dono log practice replies bhi dekh sakte hain. Alag login ya identity verification nahi hai.</p>
+<p>Basic check browser mein rules se hota hai. Dono chat history disk par save nahi karta. Clear se is tab ki chat, audio aur practice hat jaati hai.</p>
+<p>Live sharing ke liye dono ki marzi se sirf chat ka tab ya window select karo. Windows text reader selected hissa local server par padhta hai. Share karte waqt chat switch mat karo. Live frames cloud par nahi jaate. Copied replies system clipboard mein reh sakte hain.</p>
+<p>AI ki har request par dono khud consent dein. AI screenshot reading mein chune hue image ke saare pixels jaayenge. Chat analysis mein speaker labels A aur B hain. Personal details khud hatao. Awaaz pehchaani ja sakti hai.</p>
+<p>Private leaderboard isi tab mein hai. Pairing optional hai. Pairing par server random alias, pass ke hashes aur check-ins rakhta hai. Dono confirmations par weekly alias, rank aur points board par dikhte hain. Private passes alag rakhna. Chat Clear karne se pair delete nahi hota. Worldwide mein Remove pair se ranking hatao.</p>
+<p>Send hone ke baad request wapas nahi le sakte. OpenAI ki data retention policy apply hoti hai. Clear provider ka data delete nahi karta.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://developers.openai.com/api/docs/guides/your-data">OpenAI API data controls</a>`);
+function consent(action,names,summary,preview,run,done){
+  if(!configured()){explainFeature(action);return}
+  show("Dono ki permission",`<p>${esc(summary)}</p>${preview?`<details><summary>Exactly kya bhejenge?</summary><pre>${esc(preview)}</pre></details>`:""}
+  <p class="micro">OpenAI API par data jaayega. Charges aur data retention apply ho sakte hain. Permission sirf iss request ke liye hai. Dono apna box khud tick karein. Identity verify nahi hoti.</p>
+  ${names.map((n,i)=>`<label><input id="ok${i}" type="checkbox" autocomplete="off"><span>${esc(n)} ki taraf se meri permission hai.</span></label>`).join("")}
+  <button class="primary" disabled id="send">Send to OpenAI</button><p class="error" role="alert" id="sendError" hidden></p>`);
+  const a=$("ok0"),b=$("ok1"),send=$("send");
+  a.checked=b.checked=false;send.disabled=true;
+  a.onchange=b.onchange=()=>{send.disabled=!a.checked||!b.checked};
+  send.onclick=async()=>{
+    if(!a.checked||!b.checked||request)return;
+    const ctrl=new AbortController();request=ctrl;
+    const token={A:a.checked,B:b.checked,for:action};
+    a.disabled=b.disabled=send.disabled=true;send.textContent="Processing…";
+    try{
+      const data=await run();
+      if(request!==ctrl)return;
+      const response=await fetch("/"+action,{method:"POST",cache:"no-store",redirect:"error",headers:{"Content-Type":"application/json","X-Dono":"1"},signal:ctrl.signal,body:JSON.stringify({...data,language:language(),consent:token})});
+      const out=await response.json();
+      if(!response.ok)throw new Error(out.error||"Service unavailable.");
+      if(request!==ctrl)return;
+      request=null;dismiss();done(out);
+    }catch(e){
+      if(request!==ctrl)return;
+      request=null;a.checked=b.checked=false;a.disabled=b.disabled=false;
+      send.textContent="Send to OpenAI";$("sendError").textContent=e instanceof TypeError||e instanceof SyntaxError?"Service unavailable. Local server aur connection check karo. Basic mode abhi bhi chalega.":e.message||"Request fail hui.";$("sendError").hidden=false;
+    }
+  };
+}
+function displaySample(){
+  const s=Dono.samples[sample],{names,lines}=Dono.parse(s.chat);
+  $("exampleName").textContent=s.title;
+  $("dots").innerHTML=Dono.samples.map((_,i)=>`<span class="${i===sample?"active":""}"></span>`).join("");
+  $("example").innerHTML=lines.slice(0,3).map(l=>bubble(names[l.who],l.text,l.who)).join("");
+}
+$("prev").onclick=()=>{sample=(sample+2)%3;displaySample()};
+$("next").onclick=()=>{sample=(sample+1)%3;displaySample()};
+displaySample();
+function pane(voice){
+  const image=voice==="image";
+  $("pastePane").hidden=$("buttons").hidden=!!voice;$("voicePane").hidden=voice!==true;$("imagePane").hidden=!image;
+  $("textTab").classList.toggle("selected",!voice);$("voiceTab").classList.toggle("selected",voice===true);$("imageTab").classList.toggle("selected",image);error();
+  if(voice!==true&&recorder?.state==="recording")stopMic();
+  if(image&&shot)mountShot();
+}
+$("textTab").onclick=()=>pane(false);$("voiceTab").onclick=()=>pane(true);
+function invalidate(){
+  report=ai=null;view=-1;person=0;historyBy=[[],[]];drafts=["",""];
+  $("practice").replaceChildren();$("insights").replaceChildren();
+  $("boardBody").replaceChildren();
+  const raw=$("chat").value,data=Dono.parse(raw);
+  $("count").textContent=raw.length.toLocaleString("en-US")+" / 30,000";
+  $("format").textContent=raw.trim()?`${data.names.length} speakers · ${data.lines.length} messages`:"Chat ya screenshot paste karo · Ctrl + V";
+  $("speakers").innerHTML=data.names.slice(0,2).map(n=>`<option value="${esc(n)}"></option>`).join("");
+  error();
+}
+$("chat").oninput=()=>{voiceNotes=[];invalidate()};
+function replaceChat(text){
+  const apply=()=>{resetAudio();$("speaker").value="";$("chat").value=text;voiceNotes=[];invalidate();pane(false);$("chat").focus()};
+  if($("chat").value.trim()||audio||$("transcript").value||recorder)confirmAction("Chat replace karein?","Abhi ki chat, audio, report aur practice is tab se hat jaayegi.","Replace",apply);
+  else apply();
+}
+$("use").onclick=()=>replaceChat(Dono.samples[sample].chat);
+$("import").onclick=()=>$("txtFile").click();
+$("txtFile").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  if(f.size>150000)return error("Chhota UTF-8 .txt file chuno. Maximum 30,000 characters.");
+  try{const txt=await f.text();if(!txt.trim()||txt.includes("\x00"))return error("File khali hai ya UTF-8 text nahi hai.");replaceChat(txt)}catch{error("File padh nahi paaye. Chat paste karo.")}
+};
+function clearAll(){
+  confirmAction("Iss session ko clear karein?","Chat, voice, screenshot, live drafts, insights aur practice hat jaayenge.","Clear all",()=>{
+    clearLive();forgetPicture();resetAudio();$("speaker").value=$("chat").value="";voiceNotes=[];invalidate();pane(false);go("input");toast("Session clear ho gaya.");
+  });
+}
+$("clear").onclick=clearAll;
+function go(dest){
+  if(!["input","live","board"].includes(dest)&&!report){guideToChat(dest);return}
+  if(current==="board"&&dest!=="board")$("boardBody").replaceChildren();
+  if(current==="live"&&dest!=="live")stopShare();
+  if(recorder?.state==="recording")stopMic();
+  current=dest;
+  for(const n of ["input","live","insights","practice","board"])$(n).hidden=dest!==n;
+  if(dest==="board")openBoard("pair");
+  if(dest==="live")refreshReplies();
+  if(dest==="input"&&!$("imagePane").hidden&&shot)mountShot();
+  document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("selected",dest===b.dataset.view);b.setAttribute("aria-current",dest===b.dataset.view?"page":"false")});
+  if(dest==="insights")renderInsights();
+  if(dest==="practice")renderPractice();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));
+function toAPI(data){return data.lines.map(l=>({speaker:"AB"[l.who],text:l.text}))}
+function sentLines(lines){return lines.map((l,i)=>`${i+1}. ${l.speaker}: ${l.text}`).join("\n")}
+function analyze(online){
+  if(online&&!configured()){explainFeature("analyze");return}
+  const raw=$("chat").value, data=Dono.parse(raw);
+  if(data.errors.length){go("input");pane(false);error(data.errors.join(" "));$("chat").focus();return}
+  error();
+  const local=Dono.report(data);
+  const finish=out=>{
+    if(raw!==$("chat").value)return;
+    report=local;ai=out;view=-1;go("insights");
+  };
+  if(!online){finish(null);return}
+  const lines=toAPI(data);
+  consent("analyze",data.names,`${lines.length} messages ka text bhejna hai. Speaker labels A aur B honge. Isme audio ya practice drafts nahi jaayenge.`,sentLines(lines),()=>({lines}),finish);
+}
+$("analyze").onclick=()=>analyze(false);$("deep").onclick=()=>analyze(true);
+const tag=(label,style="topic")=>`<span class="tag ${style}">${esc(label)}</span>`;
+const tags=m=>tag("Tone · "+m.tone)+m.tags.map(t=>tag(t.label,t.type)).join("");
+const quote=m=>`<div class="quote"><span class="micro">#${m.id} · ${esc(report.people[m.who].name)}</span><p>“${esc(m.text)}”</p></div>`;
+const unsafe=()=>report.danger||ai?.urgent;
+const caution=()=>unsafe()?`<div class="caution"><strong>Safety pehle.</strong> Dhamki ya zabardasti ka signal mila hai. Unsafe lage toh conversation rok sakte ho. Kisi trusted person se private mein help lo. Jisko dhamki mili hai, uski zimmedari saamne wale ko shaant karna nahi hai. Joint practice pause ki gayi hai.</div>`:"";
+function switches(both,selected){
+  return `<div class="switcher">${[...(both?[-1]:[]),0,1].map(i=>`<button data-person="${i}" class="${selected===i?"selected":""}" aria-pressed="${selected===i}">${i===-1?"Dono":esc(report.people[i].name)}</button>`).join("")}</div>`;
+}
+function heading(practice){
+  return `<div class="title"><div><h1>${practice?"Reply <em>practice.</em>":"Chat <em>insights.</em>"}</h1>
+  <p>${ai?"AI feedback + basic word check":"Basic word check · AI use nahi hua"} · ${report.rows.length} messages</p></div><div class="row">
+  <button class="outline" data-action="edit">Edit chat</button>${!ai&&!practice?`<button class="primary${configured()?"":" limited"}" data-action="deep">${ico("spark")} AI analysis</button>`:""}<button data-action="clear" aria-label="Clear session" class="plain">${ico("trash")} Clear</button></div></div>${caution()}`;
+}
+function summaryCard(p){
+  const analysis=ai?.["AB"[p.who]],line=analysis?report.rows[analysis.line-1]:p.focus;
+  return `<article class="panel card portrait"><div class="row spread"><h2>${esc(p.name)}</h2><span class="micro">${p.rows.length} messages · ${"AB"[p.who]}</span></div>
+  <div class="stats">${[[p.risky.length,"Concern","risk"],[p.abuse.length,"Gaali / insult","risk"],[p.positive.length,"Green flags","good"]].map(([num,text,c])=>`<div><strong class="${c}">${num}</strong><span>${text}</span></div>`).join("")}</div>
+  ${quote(line)}<div>${tags(line)}</div>
+  <p class="tinyline">${esc(analysis?analysis.tone+" · "+analysis.impact:Dono.insight(line).why)}</p>
+  <div class="actions"><button class="link" data-person="${p.who}">Personal feedback</button>${unsafe()?"":`<button class="link" data-train="${p.who}">${ico("target")} Practice</button>`}</div></article>`;
+}
+function common(){
+  let [p,q]=report.people;
+  let found=report.shared;
+  return `<div class="grid2"><article class="card panel lilac stack"><h2>Soch kahan milti hai?</h2>
+  <div>${found.length?found.map(t=>tag(t,"good")).join(""):""}<p>${ai?esc(ai.agreement):found.length?"Dono ne in topics ka zikr kiya. Ek hi baat ka zikr karna agreement ka proof nahi hai.":"Is basic check mein common topic clear nahi hai. Isse disagreement bhi prove nahi hota."}</p></div>
+  ${found.map(t=>`<details><summary>${esc(t)} · dono ki lines</summary>${[p,q].map(x=>quote(x.rows.find(m=>m.topics.includes(t)))).join("")}</details>`).join("")}
+  </article><article class="card panel peach stack"><h2>Fark aur agla step</h2>
+  ${ai?`<p>${esc(ai.difference)}</p>`:[p,q].map(x=>`<p><b>${esc(x.name)}</b> · ${esc(x.topics.filter(t=>!found.includes(t)).join(", ")||"Alag topic clear nahi mila")}</p>`).join("")}
+  <p>${unsafe()?"Joint discussion zaroori nahi hai.":ai?esc(ai.nextStep):"Ek doosre se poochho — “Iss baat mein tumhare liye sabse important kya hai?” Phir jo samjha, apne words mein repeat karo."}</p></article></div>`;
+}
+function personal(p){
+  const aiP=ai?.["AB"[p.who]],m=aiP?report.rows[aiP.line-1]:p.focus;
+  const hint=Dono.insight(m),good=p.positive.find(r=>!r.risk);
+  const other=report.people[1-p.who],aiQ=ai?.["AB"[other.who]];
+  return `<div class="grid2"><div class="card panel stack"><h2>${esc(p.name)} · Apni baat dekho</h2>${quote(m)}
+  <div>${tags(m)}<p>${esc(aiP?aiP.tone+" · "+aiP.impact:hint.why)}</p></div>
+  <div><h3>Kya achha hua?</h3><p>${esc(aiP?.strength||(good?"#"+good.id+" · "+Dono.insight(good).why:"Clear positive signal nahi mila. Ho sakta hai context kam ho."))}</p></div>
+  ${unsafe()?"":`<div><h3>Agli baar</h3><p>${esc(aiP?.improve||(m.risk?"Issue ko specific rakho. Person par comment karne se bacho.":"Ek specific request ke liye jagah rakho."))}</p></div><div class="quote">“${esc(aiP?.rewrite||hint.rewrite)}”</div>
+  <button class="primary" data-train="${p.who}">${ico("target")} Practice a reply</button>`}</div>
+  <div class="card panel lilac stack"><h2>${esc(other.name)} ka nazariya</h2>
+  ${quote(aiQ?report.rows[aiQ.line-1]:other.focus)}
+  <div><h3>Ek possible meaning</h3><p>${esc(aiQ?.possible||other.possible[0])}</p></div>
+  ${unsafe()?"":`<div><h3>Poochh kar confirm karo</h3><p>“${esc(aiQ?.ask||other.possible[1])}”</p></div>`}
+  <p class="micro">Yeh ek andaaza hai. Unki intention sirf woh khud bata sakte hain.</p></div></div>`;
+}
+function renderInsights(){
+  const rows=report.rows.filter(m=>view===-1||m.who===view);
+  $("insights").innerHTML=heading(false)+switches(true,view)+`<div class="stack">
+  ${view===-1?`<div class="grid2">${report.people.map(summaryCard).join("")}</div><p class="micro">Counts messages ke hain, fault ke percentages nahi. Ek message mein multiple signals ho sakte hain. Gaali bhi concern mein count hoti hai. Jokes, quoted words aur sarcasm galat flag ho sakte hain.</p>${common()}`:personal(report.people[view])}
+  ${voiceNotes.length?`<div class="panel card stack"><h2>Voice notes</h2>${voiceNotes.map(n=>`<p><b>${esc(n.name)}</b> · ${esc(n.info)}</p>`).join("")}<p class="micro">Mic aur background noise se volume badal sakta hai. Tone feedback transcript ke words se hai.</p></div>`:""}
+  <div class="card panel"><h2>Line by line</h2><p class="micro">Basic check · Details ke liye line kholo. Word matches ko context mein padho.</p><div class="logs">${rows.map(m=>`<details><summary><span class="micro">#${m.id}</span> ${esc(report.people[m.who].name)} · ${esc(m.text)}<br>${tags(m)}</summary>${m.tags.map(t=>`<p><b>${esc(t.label)}</b> · ${esc(t.why)}</p>`).join("")||"<p>Tone clear nahi hai.</p>"}${m.risk&&!unsafe()?`<p>Ek aur tareeka · “${esc(Dono.insight(m).rewrite)}”</p>`:""}</details>`).join("")}</div></div></div>`;
+}
+function renderPractice(){
+  let html=heading(true);
+  if(unsafe()){$("practice").innerHTML=html;return}
+  const p=report.people[person],v=ai?.["AB"[person]],m=v?report.rows[v.line-1]:p.focus;
+  const previous=historyBy[person];
+  $("practice").innerHTML=html+switches(false,person)+`<div class="workspace">
+    <div class="card panel lilac stack"><h2>${esc(p.name)} ki practice</h2>${quote(m)}
+    <p>${esc(v?.improve||Dono.insight(m).why)}</p><details><summary>Ek example dekho</summary><p>${esc(v?.rewrite||Dono.insight(m).rewrite)}</p></details>
+    <button class="outline" data-personal="${person}">Personal feedback</button></div>
+    <div class="card panel"><div class="row spread"><h2>Reply coach</h2><button class="plain" id="resetPractice">Clear practice</button></div>
+    <div class="thread" id="thread">${bubble("Dono",exercisePrompt(),false)}
+    ${previous.map(t=>bubble(t.role==="me"?p.name:t.source,t.text,t.role==="me")).join("")}</div>
+    <label for="entry">Tumhara reply ya sawaal</label>
+    <textarea id="entry" autocomplete="off" spellcheck="false" maxlength="1200" placeholder="Mujhe bura laga jab…"></textarea>
+    <div class="actions"><button class="primary grow" id="quick">Check draft</button><button class="outline grow${configured()?"":" limited"}" id="aiCoach">${ico("spark")} Ask AI coach</button></div>
+    <p class="tinyline">Check draft sirf words dekhta hai. Sawaal ya context ke liye AI coach chuno. Yeh practice partner ko send nahi hogi. Iss device par dono dekh sakte hain.</p></div></div>`;
+  $("entry").value=drafts[person];
+  $("entry").oninput=()=>drafts[person]=$("entry").value;
+  $("quick").onclick=()=>submitDraft(false);$("aiCoach").onclick=()=>submitDraft(true);
+  $("resetPractice").onclick=()=>confirmAction("Practice clear karein?",p.name+" ke drafts aur replies hat jaayenge.","Clear",()=>{historyBy[person]=[];drafts[person]="";renderPractice()});
+  $("thread").scrollTop=$("thread").scrollHeight;
+}
+function submitDraft(cloud){
+  if(cloud&&!configured()){explainFeature("coach");return}
+  const who=person,entry=$("entry").value.trim(),past=historyBy[who];
+  if(!entry){toast("Pehle apna draft ya sawaal likho.");$("entry").focus();return}
+  const reply=text=>{
+    past.push({role:"me",source:cloud?"question":"draft",text:entry},{role:"coach",source:cloud?"Dono · AI":"Dono · Basic",text});
+    drafts[who]="";renderPractice();$("entry").focus({preventScroll:true});
+  };
+  if(!cloud){
+    const evidence=ai?.["AB"[who]]?.line;
+    reply(coachWords(entry,evidence?report.rows[evidence-1]:report.people[who].focus));return
+  }
+  const lines=toAPI({lines:report.rows}),speaker="AB"[who],history=past.slice(-6).map(({role,text})=>({role,text}));
+  const payload={lines,speaker,entry,history};
+  consent("coach",report.people.map(p=>p.name),"Chat, selected speaker, is view ki pichhli 3 practice exchanges tak aur naya draft AI coach ko jaayega.",sentLines(lines)+"\n\nSpeaker "+speaker+"\n"+history.map(t=>t.role+": "+t.text).join("\n")+"\nDraft: "+entry,()=>payload,r=>reply(r.reply));
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const {action,train,personal,person:choice}=b.dataset;
+  if(action==="edit"){pane(false);go("input")}
+  if(action==="clear")clearAll();
+  if(action==="deep")analyze(true);
+  if(choice!==undefined){
+    if(current==="insights"){view=+choice;if(view!==-1)person=view;renderInsights()}
+    else{person=+choice;renderPractice()}
+  }
+  if(train!==undefined){person=+train;go("practice")}
+  if(personal!==undefined){view=+personal;go("insights")}
+});
+let recorder=null,stream=null,clock=null,micSeq=0,loadingMic=false;
+function stopTracks(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+function stopMic(){
+  if(recorder?.state==="recording")recorder.stop();
+  stopTracks();clearInterval(clock);
+  $("record").innerHTML=ico("mic")+" Record";$("timer").textContent="Max 12 MB";
+}
+function resetAudio(){
+  micSeq++;stopMic();recorder=null;loadingMic=false;$("record").disabled=false;
+  if(audio?.url)URL.revokeObjectURL(audio.url);
+  audio=null;$("player").pause();$("player").removeAttribute("src");$("player").load();
+  $("audioBox").hidden=true;$("levels").textContent="";$("transcript").value="";$("audioFile").value="";
+}
+function measurements(signal,rate){
+  const step=Math.max(1,Math.round(rate*.05)),power=[];
+  for(let i=0;i<signal.length;i+=step){
+    let sum=0,n=Math.min(step,signal.length-i);
+    for(let s=0;s<n;s++)sum+=signal[i+s]**2;
+    power.push(Math.sqrt(sum/n));
+  }
+  const secs=signal.length/rate;
+  if(!power.length)return "Awaaz clear nahi mili.";
+  const sorted=power.slice().sort((a,b)=>a-b);
+  const high=sorted[Math.floor(.95*sorted.length)],threshold=Math.max(0.004,high*.13);
+  let silence=0,pauses=0,started=false;
+  const active=[];
+  for(const rms of power){
+    if(rms<threshold){silence++;continue}
+    if(started&&silence>=10)pauses++;
+    started=true;silence=0;active.push(rms);
+  }
+  if(!active.length)return `${secs.toFixed(1)}s · Recording bahut quiet hai. Playback check karo.`;
+  active.sort((a,b)=>a-b);
+  const change=Math.round(20*Math.log10(active[Math.floor(active.length*.9)]/active[Math.floor(active.length*.1)]));
+  return `${secs.toFixed(1)}s · ${pauses} quiet gaps (≥0.5s) · ${change} dB volume variation (P10–P90)`;
+}
+async function audioPreview(file,ext){
+  if(!file.size||file.size>12*1024*1024){error("Audio 12 MB tak hona chahiye aur file empty nahi honi chahiye.");return}
+  if(!["mp3","m4a","mp4","webm","ogg","wav","flac","mpeg","mpga"].includes(ext)){error("MP3, WAV, OGG, M4A, FLAC ya WebM audio chuno.");return}
+  resetAudio();error();
+  const clip=audio={file,ext,url:URL.createObjectURL(file),info:"Audio ke volume ki reading nahi mili."};
+  $("player").src=clip.url;$("audioBox").hidden=false;$("levels").textContent="Checking audio…";
+  const el=$("player");
+  el.onloadedmetadata=async()=>{
+    if(audio!==clip)return;
+    if(el.duration>300&&Number.isFinite(el.duration)){
+      resetAudio();error("5 minute tak ka voice note chuno.");return;
+    }
+    let ctx;
+    try{
+      if(!Number.isFinite(el.duration)&&file.size>3000000)throw new Error();
+      ctx=new AudioContext({sampleRate:16000});
+      const buf=await ctx.decodeAudioData(await file.arrayBuffer());
+      clip.info=measurements(buf.getChannelData(0),buf.sampleRate);
+    }catch{}finally{if(ctx)ctx.close();if(audio===clip)$("levels").textContent=clip.info+" · Volume se mood confirm nahi hota."}
+  };
+  el.onerror=()=>{if(audio===clip)$("levels").textContent="Browser playback unavailable. File ko check karo."};
+}
+$("removeAudio").onclick=()=>{resetAudio();error()};
+$("uploadAudio").onclick=()=>{if(recorder||loadingMic){toast("Pehle recording stop karo.");return}$("audioFile").click()};
+$("audioFile").onchange=e=>{
+  let file=e.target.files[0];e.target.value="";if(!file)return;
+  let ext=file.name.split(".").pop().toLowerCase();
+  if(ext==="opus")ext="ogg";
+  audioPreview(file,ext);
+};
+$("record").onclick=async()=>{
+  if(recorder){stopMic();return}
+  if(loadingMic)return;
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){explainFeature("mic");return}
+  error();const seq=++micSeq;loadingMic=true;$("record").disabled=true;
+  try{
+    const mic=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(seq!==micSeq||current!=="input"||$("voicePane").hidden){mic.getTracks().forEach(t=>t.stop());return}
+    stream=mic;const pieces=[],rec=recorder=new MediaRecorder(mic);
+    rec.ondataavailable=e=>{if(e.data.size)pieces.push(e.data)};
+    rec.onstop=()=>{
+      if(seq!==micSeq)return;
+      recorder=null;stopMic();
+      const mime=rec.mimeType||pieces[0]?.type||"audio/webm";
+      audioPreview(new Blob(pieces,{type:mime}),mime.includes("mp4")?"mp4":mime.includes("ogg")?"ogg":"webm");
+    };
+    rec.onerror=()=>{stopMic();error("Mic error. File upload karo.")};
+    rec.start();let sec=0;$("timer").textContent="Recording · 0s";$("record").innerHTML=ico("stop")+" Stop";
+    clock=setInterval(()=>{$("timer").textContent=`Recording · ${++sec}s`;if(sec>=180)stopMic()},1000);
+  }catch{stopMic();recorder=null;error("Mic access nahi mila. File upload kar sakte ho.")}
+  finally{loadingMic=false;$("record").disabled=false}
+};
+function base64File(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(",")[1]);reader.onerror=()=>reject(new Error("File padh nahi paaye."));reader.readAsDataURL(file)
+  });
+}
+function voiceName(){
+  const name=$("speaker").value.trim(),names=Dono.parse($("chat").value).names;
+  if(!name||name.includes(":")||name.includes("\n")){error("Speaker ka naam likho, jaise Mira.");return}
+  if(names.length>=2&&!names.some(n=>n.toLowerCase()===name.toLowerCase())){error("Chat mein jo do naam hain unmein se ek chuno.");return}
+  return name;
+}
+$("transcribe").onclick=()=>{
+  if(!configured()){explainFeature("transcribe");return}
+  const name=voiceName();if(!audio||!name||recorder||loadingMic)return;
+  const clip=audio,other=Dono.parse($("chat").value).names.find(n=>n.toLowerCase()!==name.toLowerCase());
+  consent("transcribe",[name,other||"Doosre partner"],`Sirf ${name} ka selected audio (${(clip.file.size/1024).toFixed(0)} KB) transcript banane ke liye jaayega. Pehle note sun lo. Chat text nahi bhejenge.`,"",async()=>({ext:clip.ext,audio:await base64File(clip.file)}),out=>{
+    if(clip===audio){$("transcript").value=out.text;toast("Transcript ko check karke chat mein jodo.")}
+  });
+};
+$("addNote").onclick=()=>{
+  if(recorder||loadingMic)return error("Pehle recording stop karo.");
+  const name=voiceName();if(!name)return;
+  const text=$("transcript").value.trim().replace(/\s*\r?\n\s*/g," ");
+  if(!text)return error("Pehle transcript likho ya AI transcript use karo.");
+  const chat=[$("chat").value.trim(),name+": "+text].filter(Boolean).join("\n");
+  if(chat.length>30000)return error("Chat aur transcript mila kar maximum 30,000 characters rakh sakte ho.");
+  if(audio)voiceNotes.push({name,info:audio.info});
+  $("chat").value=chat;resetAudio();$("speaker").value="";invalidate();pane(false);$("chat").scrollTop=$("chat").scrollHeight;toast("Transcript chat mein jud gaya.");
+};
+window.addEventListener("pagehide",()=>{
+  if($("modal").open)dismiss();resetAudio();$("chat").value=$("speaker").value="";voiceNotes=[];invalidate();go("input");pane(false);
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&recorder)stopMic()});
+let proposals=null,sharing=null,watching=false,readTimer,limitTimer,seenFrame="",liveVersion=0,liveBusy=false;
+function localAvailable(){return !!server?.localOCR}
+function refreshAvailability(){
+  $("ocrHint").textContent=localAvailable()?"Windows OCR · Selected area ka text isi laptop par padha jaayega. Pehle chat ke bubbles crop karo.":"Automatic reading ke liye Windows par Start-Dono.cmd kholo. Bina setup ke latest message paste karo.";
+  $("shareOptions").hidden=!localAvailable();
+  $("connect").disabled=!!sharing;
+  $("readShot").hidden=false;
+  $("readShot").classList.toggle("limited",!localAvailable());
+  $("connect").classList.toggle("limited",!localAvailable());
+}
+$("shareA").onchange=$("shareB").onchange=refreshAvailability;
+function refreshReplies(aiDrafts=null){
+  const input=$("incoming").value.trim();
+  const wrap=$("suggestions");
+  $("replyMode").textContent=(aiDrafts?"AI":"Basic")+" · "+languageNames[language()];
+  $("smartReplies").disabled=false;
+  proposals=null;
+  if(!input){
+    wrap.innerHTML=`<p>Connect a window, try the example, or paste the latest message. Three draft replies will appear here.</p>`;
+    return;
+  }
+  const basic=localSuggestions(input);
+  if(basic.urgent||aiDrafts?.urgent){
+    wrap.innerHTML=`<p class="caution">${esc(basic.advice||aiDrafts.gentle)}</p>`;
+    $("smartReplies").disabled=true;return;
+  }
+  proposals=aiDrafts||basic;
+  const labels=multi(["Pehle suno","Sawaal poochho","Boundary rakho"],["Acknowledge","Clarify","Set a boundary"],["पहले सुनो","सवाल पूछो","अपनी सीमा बताओ"],["আগে শোনো","জিজ্ঞেস করো","সীমা জানাও"],["Age shono","Jiggesh koro","Shima janao"]);
+  wrap.innerHTML=["gentle","clarify","boundary"].map((k,i)=>`<button class="proposal" data-reply="${k}"><b>${esc(labels[i])}</b><span>${esc(proposals[k])}</span></button>`).join("");
+}
+$("language").onchange=()=>{
+  $("languageHint").textContent="Coach & replies · "+languageNames[language()];
+  if(current==="live")refreshReplies();
+  if(current==="practice")renderPractice();
+  toast("New coach replies & AI reports · "+languageNames[language()]);
+};
+$("suggestions").onclick=e=>{
+  const b=e.target.closest("[data-reply]");if(!b||!proposals)return;
+  pauseReading();$("chosen").value=proposals[b.dataset.reply];$("chosen").oninput();$("chosen").focus();
+};
+$("incoming").oninput=()=>{pauseReading();refreshReplies()};
+$("background").oninput=()=>{pauseReading();refreshReplies()};
+$("exampleLive").onclick=()=>{pauseReading();$("incoming").value=multi("Tum badal gaye ho. Ab time hi nahi dete.","You’ve changed. You never have time for me.","तुम बदल गए हो। अब मेरे लिए समय नहीं है।","তুমি বদলে গেছ। আমাকে আর সময় দাও না।","Tumi bodle gechho. Ekhon ar shomoy dao na.");refreshReplies()};
+$("chosen").oninput=()=>{
+  const text=$("chosen").value.trim(),m=Dono.inspect(text);
+  $("draftTone").textContent=!text?"":m.risk?coachWords(text):"Tone hint · "+m.tone;
+};
+$("copyReply").onclick=async()=>{
+  const text=$("chosen").value.trim();if(!text){toast("Pehle draft chuno ya likho.");return}
+  try{await navigator.clipboard.writeText(text);toast("Copied. Review karke khud send karo.")}
+  catch{$("chosen").focus();$("chosen").select();toast("Text selected. Ctrl + C dabao.")}
+};
+$("smartReplies").onclick=()=>{
+  pauseReading();
+  if(!configured()){explainFeature("reply");return}
+  const incoming=$("incoming").value.trim(),context=$("background").value.trim();
+  if(!incoming){toast("Pehle partner ka latest message likho.");$("incoming").focus();return}
+  if(localSuggestions(incoming).urgent)return;
+  consent("reply",["Aap","Partner"],"Sirf latest message aur optional context bhejenge. Screen ya screenshot nahi jaayega.",
+    "Latest message\n"+incoming+"\n\nContext\n"+context,()=>({incoming,context}),data=>{
+      if(incoming===$("incoming").value.trim()&&context===$("background").value.trim())refreshReplies(data);
+    });
+};
+function liveNotice(text){$("liveStatus").textContent=text}
+function pauseReading(){
+  clearInterval(readTimer);watching=false;liveVersion++;
+  if(sharing){
+    $("liveBadge").textContent="Sharing · paused";$("pauseLive").disabled=true;
+    $("follow").disabled=false;$("oneFrame").disabled=false;
+  }
+}
+function stopShare(message=""){
+  pauseReading();clearTimeout(limitTimer);
+  const old=sharing;sharing=null;
+  if(old)old.getTracks().forEach(t=>{t.onended=null;t.stop()});
+  $("stream").srcObject=null;
+  if(old)releaseCrop();
+  $("connectPanel").hidden=false;$("liveSource").hidden=true;$("liveBadge").textContent="Off";
+  $("shareA").checked=$("shareB").checked=false;
+  seenFrame="";refreshAvailability();liveNotice(message);
+}
+function clearLive(){
+  stopShare();$("incoming").value=$("background").value=$("chosen").value="";
+  $("draftTone").textContent="";refreshReplies();
+}
+$("clearLive").onclick=clearLive;
+$("stopLive").onclick=()=>stopShare("Sharing stopped. Clear live se drafts bhi hata sakte ho.");
+$("pauseLive").onclick=()=>{pauseReading();liveNotice("Text reading paused. Window preview abhi bhi shared hai.")};
+function liveCropChanged(){
+  pauseReading();seenFrame="";
+  $("follow").disabled=$("oneFrame").disabled=!selectionMade;
+  liveNotice(selectionMade?"Crop check karo. Phir Start live reading dabao.":"Preview mein sirf chat bubbles ke around rectangle draw karo.");
+}
+$("side").onchange=liveCropChanged;
+$("connect").onclick=async()=>{
+  if(sharing)return;
+  if(!localAvailable()||!navigator.mediaDevices?.getDisplayMedia){explainFeature("share");return}
+  if(!$("shareA").checked||!$("shareB").checked){liveNotice("Window share karne ke liye dono apni permission confirm karein.");return}
+  const token=++liveVersion;
+  $("connect").disabled=true;
+  try{
+    const stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:3,max:6}},audio:false,monitorTypeSurfaces:"exclude",surfaceSwitching:"exclude",selfBrowserSurface:"exclude"});
+    if(current!=="live"||token!==liveVersion||!$("shareA").checked||!$("shareB").checked){stream.getTracks().forEach(t=>t.stop());return}
+    const track=stream.getVideoTracks()[0],type=track?.getSettings()?.displaySurface;
+    if(!["window","browser"].includes(type)){
+      stream.getTracks().forEach(t=>t.stop());stopShare("Sirf ek tab ya app window select karo. Entire screen allowed nahi hai.");return;
+    }
+    sharing=stream;
+    track.onended=()=>stopShare("Screen sharing band ho gayi.");
+    const video=$("stream");video.srcObject=stream;
+    await video.play();
+    if(sharing!==stream)return;
+    $("connectPanel").hidden=true;$("liveSource").hidden=false;
+    mountCrop("liveMount",video);liveCropChanged();
+    limitTimer=setTimeout(()=>stopShare("10 minute ho gaye. Session band hai."),600000);
+  }catch{stopShare("Sharing start nahi hui. Window permission aur browser support check karo, ya text paste karo.")}
+  finally{refreshAvailability()}
+};
+function latestIncoming(rows,side){
+  const last=rows.at(-1);
+  if(!last||last.side!==side)return "";
+  const parts=[];
+  for(let i=rows.length-1;i>=0&&parts.length<4&&rows[i].side===side;i--)parts.unshift(rows[i].text);
+  return parts.join(" ").slice(-2500);
+}
+async function readLive(once=false){
+  if(!sharing||liveBusy||(!watching&&!once)||document.hidden||!selectionMade||$("modal").open)return;
+  const v=liveVersion;
+  liveBusy=true;
+  try{
+    const frame=cropData();
+    if(!once&&frame===seenFrame)return;
+    liveNotice("Windows par chat text padha ja raha hai…");
+    const {rows,lang}=await localRead(frame);
+    if(v!==liveVersion||!sharing||document.hidden)return;
+    seenFrame=frame;
+    const incoming=latestIncoming(rows,$("side").value);
+    if(!incoming){
+      $("incoming").value="";refreshReplies();
+      liveNotice(rows.length?"Latest line partner ki taraf clear nahi hai. Side ya crop check karo.":"Text nahi mila. Chat ka zoom ya crop adjust karo.");return;
+    }
+    $("incoming").value=incoming;refreshReplies();
+    liveNotice("Windows OCR · "+lang+" · Text aur speaker check kar lo. "+(watching?"Reading live.":""));
+  }catch(e){if(v===liveVersion){pauseReading();liveNotice(e.message)}}
+  finally{liveBusy=false}
+}
+$("follow").onclick=()=>{
+  if(!sharing||!selectionMade)return;
+  pauseReading();watching=true;seenFrame="";
+  $("follow").disabled=$("oneFrame").disabled=true;$("pauseLive").disabled=false;
+  $("liveBadge").textContent="Live · local only";readLive();readTimer=setInterval(()=>readLive(),3000);
+};
+$("oneFrame").onclick=()=>{pauseReading();readLive(true)};
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&sharing){pauseReading();liveNotice("Reading paused. Dono ko visible rakhkar Start live reading dabao.")}
+});
+window.addEventListener("pagehide",()=>{clearLive();forgetPicture()});
+let shot=null,shotVersion=0,source=null,rect=[0,0,1,1],selectionMade=false,anchor=null,paintTimer,sourceSize="",savedCrop=null;
+const canvas=$("cropCanvas"),edgeIds=["leftEdge","topEdge","rightEdge","bottomEdge"];
+const sizeOf=src=>[src.videoWidth||src.naturalWidth||src.width,src.videoHeight||src.naturalHeight||src.height];
+function releaseCrop(){
+  if(shot&&source===shot)savedCrop=rect.slice();
+  clearInterval(paintTimer);source=null;anchor=null;selectionMade=false;
+  canvas.width=canvas.height=1;
+  if($("cropHome").append)$("cropHome").append($("cropEditor"));
+}
+function mountCrop(target,src){
+  releaseCrop();source=src;$("cropCanvas").hidden=false;
+  sourceSize=sizeOf(src).join("x");
+  $(target).append($("cropEditor"));rect=[0,0,1,1];paintCrop();
+  if(src===$("stream"))paintTimer=setInterval(()=>{if(!document.hidden&&sharing)paintCrop()},500);
+}
+function mountShot(){
+  if(!shot||source===shot)return;
+  mountCrop("shotMount",shot);refreshAvailability();
+  if(savedCrop){rect=savedCrop.slice();paintCrop()}
+}
+function paintCrop(){
+  if(!source)return;
+  const [w,h]=sizeOf(source);if(!w||!h)return;
+  if(w+"x"+h!==sourceSize&&source===$("stream")){
+    sourceSize=w+"x"+h;selectionMade=false;rect=[0,0,1,1];liveCropChanged();
+  }
+  const scale=Math.min(1,1140/w,1200/h);
+  canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+  const ctx=canvas.getContext("2d"),cw=canvas.width,ch=canvas.height;
+  ctx.drawImage(source,0,0,cw,ch);
+  const [l,t,r,b]=rect.map((p,i)=>p*(i%2?ch:cw));
+  ctx.fillStyle="#201437a0";
+  ctx.fillRect(0,0,cw,t);ctx.fillRect(0,b,cw,ch-b);ctx.fillRect(0,t,l,b-t);ctx.fillRect(r,t,cw-r,b-t);
+  ctx.strokeStyle="#9270ff";ctx.lineWidth=4;ctx.strokeRect(l,t,r-l,b-t);
+  edgeIds.forEach((id,i)=>$(id).value=Math.round(rect[i]*100));
+  $("region").textContent=Math.round(w*(rect[2]-rect[0]))+" × "+Math.round(h*(rect[3]-rect[1]))+" px";
+}
+function regionChanged(valid=true){
+  selectionMade=valid;
+  if(source===$("stream"))liveCropChanged();
+  else{shotVersion++;$("readShot").disabled=false;$("imageStatus").textContent="Crop change hua. Text dobara read karo."}
+  paintCrop();
+}
+function point(e){
+  const box=canvas.getBoundingClientRect();
+  return [(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height].map(x=>Math.max(0,Math.min(1,x)));
+}
+canvas.onpointerdown=e=>{
+  if(!source)return;
+  if(sharing)pauseReading();
+  canvas.setPointerCapture(e.pointerId);anchor=point(e);
+};
+canvas.onpointermove=e=>{
+  if(!anchor)return;
+  const [x,y]=point(e),[a,b]=anchor;
+  rect=[Math.min(x,a),Math.min(y,b),Math.max(x,a),Math.max(y,b)];paintCrop();
+};
+canvas.onpointerup=canvas.onpointercancel=()=>{
+  if(!anchor)return;
+  anchor=null;
+  const valid=rect[2]-rect[0]>=.04&&rect[3]-rect[1]>=.04;
+  if(!valid)rect=[0,0,1,1];
+  regionChanged(valid);
+};
+edgeIds.forEach((id,i)=>$(id).oninput=()=>{
+  const value=Number($(id).value)/100;
+  rect[i]=i<2?Math.min(value,rect[i+2]-.04):Math.max(value,rect[i-2]+.04);
+  regionChanged(true);
+});
+$("resetCrop").onclick=()=>{rect=[0,0,1,1];regionChanged(false)};
+function cropData(){
+  if(!source||anchor)throw new Error("Pehle crop complete karo.");
+  const [w,h]=sizeOf(source);
+  if(!w||!h||sourceSize!==w+"x"+h)throw new Error("Preview size badla hai. Crop dobara select karo.");
+  const [l,t,r,b]=rect,sw=(r-l)*w,sh=(b-t)*h;
+  if(sw<34||sh<15)throw new Error("Thoda bada area chuno.");
+  const scale=Math.min(2000/sw,2000/sh,Math.sqrt(2300000/(sw*sh)),1.4);
+  const c=document.createElement("canvas");c.width=Math.round(sw*scale);c.height=Math.round(sh*scale);
+  const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+  ctx.drawImage(source,w*l,h*t,sw,sh,0,0,c.width,c.height);
+  const data=c.toDataURL("image/png").split(",")[1];c.width=c.height=1;
+  if(!data||data.length>8000000)throw new Error("Image ka thoda chhota crop chuno.");
+  return data;
+}
+function interpretWindows(lines){
+  const result=[];
+  for(const row of [...lines].sort((a,b)=>a.top-b.top)){
+    const text=row.text.replace(/\s*\b\d{1,2}[:.]\d\d(?:\s*[ap]\.?m\.?)?\s*[✓✔]*$/i,"").trim();
+    if(!text||/^(?:today|yesterday|online|typing…?|message|type a message|delivered|seen|read|edited|[✓✔\s]+)$/i.test(text))continue;
+    const center=(row.left+row.right)/2;
+    const side=center<.475?"left":center>.525?"right":"unclear";
+    result.push({side,text});
+  }
+  return result;
+}
+async function localRead(png){
+  if(!localAvailable())throw new Error("Windows par Start-Dono.cmd chalao, ya text manually likho.");
+  const r=await fetch("/local-read",{method:"POST",headers:{"Content-Type":"application/json","X-Dono":"1"},cache:"no-store",body:JSON.stringify({png,localOnly:true})});
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.error||"Windows reader fail hua.");
+  return {rows:interpretWindows(data.lines),lang:data.lang};
+}
+function forgetPicture(){
+  shotVersion++;if(shot&&source===shot)releaseCrop();shot?.close?.();shot=null;savedCrop=null;
+  $("picture").value=$("reviewShot").value="";$("imageStatus").textContent="";
+  $("shotSource").hidden=true;$("drop").hidden=false;$("readShot").disabled=false;
+}
+function imageError(msg){$("imageStatus").textContent=msg}
+function reviewRows(rows,mode){
+  const text=rows.map(r=>({left:"Partner",right:"Me",unclear:"Check"}[r.side]+": "+r.text.replace(/\s*[\r\n]+\s*/g," "))).join("\n");
+  $("reviewShot").value=text;
+  imageError(text?mode+" · Left = Partner, right = Me. Check wali line ka speaker khud likho. Time aur captions hata do.":"Message nahi mila. Crop ya text khud check karo.");
+}
+async function importPicture(file){
+  if($("modal").open)return;
+  if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>12582912){toast("PNG, JPG ya WebP image chuno, 12 MB tak.");return}
+  if(shot&&$("reviewShot").value.trim()){
+    confirmAction("Screenshot replace karein?","Purani screenshot aur uska review text hat jaayega.","Replace",()=>{forgetPicture();importPicture(file)});
+    return;
+  }
+  const id=++shotVersion;
+  try{
+    const bitmap=await createImageBitmap(file);
+    if(id!==shotVersion){bitmap.close();return}
+    if(bitmap.width*bitmap.height>32000000){bitmap.close();throw new Error()}
+    if(current!=="input")go("input");
+    forgetPicture();shot=bitmap;
+    $("drop").hidden=true;$("shotSource").hidden=false;
+    pane("image");
+    imageError(localAvailable()?"Crop karke Read on Windows dabao.":"Text khud likho. Automatic reading ke liye ZIP se Start-Dono.cmd kholo.");
+  }catch{toast("Screenshot open nahi hua. Chhoti PNG ya JPG try karo.")}
+}
+$("imageTab").onclick=()=>pane("image");
+$("uploadShot").onclick=()=>$("picture").click();
+$("picture").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)importPicture(f)};
+$("drop").ondragover=e=>e.preventDefault();
+$("drop").ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)importPicture(f)};
+document.addEventListener("paste",e=>{
+  if($("modal").open||current!=="input")return;
+  const file=Array.from(e.clipboardData?.files||[]).find(f=>f.type.startsWith("image/"));
+  if(file){e.preventDefault();importPicture(file)}
+});
+$("forgetShot").onclick=forgetPicture;
+$("readShot").onclick=async()=>{
+  if(!localAvailable()){explainFeature("ocr");return}
+  const id=++shotVersion;
+  $("readShot").disabled=true;imageError("Reading on this device…");
+  try{
+    const {rows,lang}=await localRead(cropData());
+    if(shotVersion===id)reviewRows(rows,"Windows OCR "+lang);
+  }catch(e){if(id===shotVersion)imageError(e.message)}
+  finally{if(shotVersion===id)$("readShot").disabled=false}
+};
+$("reviewShot").oninput=()=>{shotVersion++;$("readShot").disabled=false};
+$("cloudShot").onclick=()=>{
+  if(!shot||source!==shot)return;
+  if(!configured()){explainFeature("extract");return}
+  try{
+    const png=cropData(),id=++shotVersion;
+    $("readShot").disabled=false;
+    consent("extract",["Aap","Partner"],"Sirf neeche dikh raha screenshot crop OpenAI ko jaayega. Naam, phone aur photos pehle crop karo.","",()=>({png}),out=>{
+      if(id===shotVersion)reviewRows(out.messages,"AI reading");
+    });
+    const preview=document.createElement("img");preview.src="data:image/png;base64,"+png;
+    preview.alt="Exact image to be sent";preview.className="previewShot";$("modalBody").firstElementChild.after(preview);
+  }catch(e){imageError(e.message)}
+};
+$("reverse").onclick=()=>{
+  $("reviewShot").value=$("reviewShot").value.replace(/^(Me|Partner):/gm,(_,who)=>who==="Me"?"Partner:":"Me:");
+  $("reviewShot").oninput();
+};
+function reviewText(){
+  const raw=$("reviewShot").value.trim();
+  if(!raw||/^Check\s*:/im.test(raw)){imageError("Pehle text aur Check wali lines ka speaker confirm karo.");return ""}
+  if(raw.length>30000){imageError("30,000 characters tak ka hissa chuno.");return ""}
+  return raw;
+}
+$("includeShot").onclick=()=>{
+  const raw=reviewText();if(!raw)return;
+  const combined=[$("chat").value.trim(),raw].filter(Boolean).join("\n");
+  const data=Dono.parse(combined);
+  if(data.names.length>2){imageError("Existing chat ke names use karo. Me aur Partner ko unhi names se replace karo.");return}
+  if((data.errors.length&&data.names.length!==1)||combined.length>30000||data.lines.length>200||data.lines.length!==combined.split(/\r?\n/).filter(l=>l.trim()).length){
+    imageError(data.errors[0]||"Format check karo. Har line Naam: message honi chahiye.");return;
+  }
+  $("chat").value=combined;forgetPicture();invalidate();pane(false);toast("Chat mein text jud gaya. Analysis se pehle check karo.");
+};
+$("shotReply").onclick=()=>{
+  const raw=reviewText();if(!raw)return;
+  const lines=raw.split("\n").filter(x=>x.trim()),partner=lines.filter(t=>/^Partner\s*:/i.test(t)).at(-1);
+  if(!partner){imageError("Partner ki latest line ko Partner: se start karo.");return}
+  clearLive();$("incoming").value=partner.replace(/^Partner\s*:\s*/i,"").slice(0,2500);
+  go("live");liveNotice("Screenshot se latest Partner line li hai. Text ek baar check kar lo.");
+};
+refreshAvailability();
+"use strict";
+let boardTab="pair",boardData=null,boardBusy=false,boardError="",invitation="",displayPass=false;
+let pairPass="";
+try{pairPass=sessionStorage.getItem("dono-pair-v1")||""}catch{}
+function rememberPass(value){
+  pairPass=value;displayPass=false;
+  try{
+    if(value)sessionStorage.setItem("dono-pair-v1",value);
+    else sessionStorage.removeItem("dono-pair-v1");
+  }catch{}
+}
+const milestones=[
+  ["listen","Sunna","Jo samjha, woh apne words mein repeat karo."],
+  ["feel","Feeling batana","Kisi ek incident par apni feeling batao."],
+  ["ask","Milkar plan banana","Ek chhota next step poochho."],
+  ["sorry","Maafi ya zimmedari","Jab tumse galti hui ho tabhi maafi maango."],
+  ["practice","Reply practice","Practice mein apna draft check karo."]
+];
+function privateProgress(p,history){
+  const drafts=history.filter(t=>t.role==="me"&&t.source!=="question").map(t=>({...Dono.inspect(t.text),text:t.text}));
+  const hits=milestones.map(([id,label,hint])=>{
+    const has=m=>!m.risk&&m.tags.some(t=>t.id===id);
+    const fromChat=p.rows.find(has);
+    const fromPractice=drafts.find(d=>id==="practice"?!d.risk&&d.text.trim().split(/\s+/).length>=3:has(d));
+    const line=fromChat||fromPractice;
+    return {id,label,hint,hit:!!line,text:line?.text,place:fromChat?"Chat #"+fromChat.id:"Practice draft"};
+  });
+  return {...p,hits,score:hits.filter(h=>h.hit).length};
+}
+function personalBoard(){
+  const el=$("boardBody");
+  if(!report){
+    el.innerHTML=`<div class="card panel stack boardEmpty"><span>${ico("cup")}</span><h2>Private progress dekho</h2><p>Chat analyse karne ke baad dono ki positive habits aur practice yahan dikhengi. Chat aur names is tab mein rahenge.</p><div class="row"><button class="primary" data-board="chat">Add chat</button>${!$("chat").value.trim()&&!audio&&!shot&&!recorder&&!$("transcript").value?'<button class="outline" data-board="example">Try example</button>':""}</div></div>`;return;
+  }
+  if(unsafe()){
+    el.innerHTML=`<div class="stack">${caution()}<div class="card panel stack"><h2>Ranking paused</h2><p>Is conversation ke liye points aur joint practice pause hain.</p><button class="outline" data-board="insights">View insights</button></div></div>`;return;
+  }
+  const players=report.people.map(p=>privateProgress(p,historyBy[p.who])).sort((a,b)=>b.score-a.score);
+  const tied=players[0].score===players[1].score;
+  const done=players[0].hits.filter((h,i)=>h.hit&&players[1].hits[i].hit).length;
+  const goal=[0,1,2,4].find(i=>players.some(p=>!p.hits[i].hit));
+  el.innerHTML=`<div class="stack">
+    <div class="card panel lilac goalRow"><div><h2>${done} of 5 shared milestones</h2>
+    <p>${goal===undefined?"Dono ne listening, feelings, planning aur practice mein progress dikhayi.":esc("Agli practice · "+milestones[goal][2])}</p></div><button class="outline" data-board="insights">See chat lines</button></div>
+    <div class="grid2">${players.map((p,i)=>`<article class="card panel boardPerson"><div class="row spread">
+      <div><div class="micro">${tied?"Joint #1":"#"+(i+1)} · This session</div><h2>${esc(p.name)}</h2></div><div class="scoreBadge">${p.score}<small>/5</small></div></div>
+      <div class="segments" aria-hidden="true">${p.hits.map((_,n)=>`<span class="${n<p.score?"filled":""}"></span>`).join("")}</div>
+      ${p.hits.map(h=>`<details><summary><span>${esc(h.label)}</span> <small class="${h.hit?"hit":"pending"}">${h.hit?"+1":"—"}</small></summary>
+        ${h.hit?`<p class="micro">${h.place}</p><p class="quote">“${esc(h.text)}”</p>`:`<p>${esc(h.hint)}</p>`}</details>`).join("")}
+      <button class="outline" data-board="train${p.who}">Practice as ${esc(p.name)}</button></article>`).join("")}</div>
+    <p class="micro">Ek habit par maximum 1 point milta hai. Basic word check chat aur Check draft mein matching lines dekhta hai. Practice ka point 3 ya zyada words ke bina flag wale draft par milta hai. Dash ka matlab evidence nahi mila. Har baat mein apology zaroori nahi. Yeh score character, toxicity ya compatibility decide nahi karta. Edit ya Clear se session reset hota hai.</p>
+  </div>`;
+}
+function setTab(selected){
+  boardTab=selected;
+  for(const [id,t] of [["pairTab","pair"],["worldTab","world"]]){
+    $(id).classList.toggle("selected",t===selected);
+    $(id).setAttribute?.("aria-pressed",String(t===selected));
+  }
+}
+function openBoard(selected){
+  setTab(selected);displayPass=false;
+  if(selected==="pair"){personalBoard();return}
+  if(server?.board){renderWorld();boardRequest(pairPass?"state":"list");return}
+  renderWorld();
+}
+$("pairTab").onclick=()=>openBoard("pair");
+$("worldTab").onclick=()=>openBoard("world");
+async function boardRequest(action,params={}){
+  if(boardBusy||!server?.board)return;
+  boardBusy=true;boardError="";
+  const data={action};
+  if(action==="join")data.invite=params.invite;
+  if(!["list","create","join"].includes(action))data.key=params.key||pairPass;
+  if(action==="confirm"||action==="cancel")data.day=boardData?.day;
+  const waiting=$("boardMessage");
+  if(waiting)waiting.textContent="Updating…";
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),16000);
+  try{
+    const r=await fetch("/board",{method:"POST",headers:{"Content-Type":"application/json","X-Dono":"1"},body:JSON.stringify(data),signal:ctrl.signal,cache:"no-store",redirect:"error"});
+    const out=await r.json();
+    if(!r.ok){
+      if(r.status===403&&data.key===pairPass){rememberPass("");boardData=null;invitation=""}
+      throw new Error(out.error||"Board request fail hui.");
+    }
+    if(action==="leave"){
+      rememberPass("");invitation="";boardData=null;
+      toast("Pair aur saare check-ins remove ho gaye.");
+    }else{
+      if(out.key){rememberPass(out.key);delete out.key}
+      if(params.key)rememberPass(params.key);
+      if(out.invite){invitation=out.invite;delete out.invite}
+      if(out.pair?.joined)invitation="";
+      boardData=out;
+    }
+  }catch(e){boardError=e.name==="AbortError"?"Request timeout. Pehle Refresh se status check karo.":e.message}
+  finally{
+    clearTimeout(timer);boardBusy=false;
+    if(current==="board"&&boardTab==="world")renderWorld();
+  }
+  if(action==="leave"&&!pairPass&&current==="board"&&boardTab==="world")await boardRequest("list");
+}
+function publicList(){
+  const data=boardData;
+  if(!data)return `<div class="card panel"><p>${boardError?"Board unavailable.":"Loading this week…"}</p></div>`;
+  const mine=data.entries.find(t=>t.mine);
+  return `<article class="card panel stack"><div class="row spread"><h2>${server.board==="shared"?"Worldwide":"Local test"} · ${data.total} ${data.total===1?"couple":"couples"}</h2><button class="link" data-board="refresh">Refresh</button></div>
+  <p class="micro">Week of ${esc(data.start)} · Monday 00:00 UTC se. Top 50 aur tumhari entry. Same points par same rank.</p>
+  ${mine?`<div class="quote">Your pair · #${Number(mine.rank)} · ${Number(mine.points)} / 7 days</div>`:""}
+  ${data.entries.length?`<table class="boardTable"><thead><tr><th>Rank</th><th>Couple</th><th>Days</th></tr></thead><tbody>
+  ${data.entries.map(t=>`<tr class="${t.mine?"myTeam":""}"><td>#${Number(t.rank)}</td><td>${esc(t.alias)}${t.mine?" · You":""}</td><td>${Number(t.points)} / 7</td></tr>`).join("")}</tbody></table>`:
+  '<div class="emptyRanks"><h3>Abhi koi entry nahi</h3><p class="micro">Dono partners ek hi din practice confirm karenge tab pehla point dikhega.</p></div>'}
+  </article>`;
+}
+function pairingUI(){
+  const pair=boardData?.pair;
+  if(!pair&&pairPass)return `<article class="card panel stack"><h2>Pair status</h2><button class="outline" data-board="refresh">Refresh</button></article>`;
+  if(!pair)return `<article class="card panel stack">
+    <h2>Pair without login</h2>
+    <p>Ek partner code banaye aur doosra apne tab ya device par isi board ko kholkar join kare.</p>
+    <button class="primary" data-board="create">Create invite</button>
+    <label for="inviteEntry">Partner ka one-time code</label>
+    <div class="row"><input type="text" id="inviteEntry" maxlength="19" autocomplete="off" spellcheck="false" placeholder="16 characters"><button class="outline" data-board="join">Join</button></div>
+    <details><summary>Already paired? Resume</summary><p class="micro">Sirf apna private pass use karo.</p>
+      <input type="password" id="resumePass" maxlength="43" autocomplete="off" aria-label="Your private pass"><button class="outline" data-board="resume">Resume pair</button></details></article>`;
+  const mine=boardData.entries.find(e=>e.mine);
+  return `<article class="card panel stack">
+    <div><div class="micro">You are partner ${esc(pair.you)}</div><h2>${esc(pair.alias)}</h2></div>
+    ${!pair.joined?`<div class="inviteCard">
+      ${invitation?`<span class="micro">One-time invite · 15 min</span><strong>${esc(invitation)}</strong><button class="link" data-board="copy">Copy invite</button>`:""}
+      <button class="link" data-board="renew">New invite</button></div>
+      <p>Partner ko sirf invite do. Join karne ke baad Refresh dabao.</p>
+      <div class="row"><button class="outline" data-board="refresh">Refresh</button><a href="/" target="_blank" rel="noopener noreferrer">Open partner tab</a></div>`:
+      `<div><h3>Practice check-in · ${esc(boardData.day)} UTC</h3><p>Dono ne aaj saath mein sunne, feeling batane ya calmly reply karne ki practice ki?</p></div>
+       <div class="row spread"><span class="tag ${pair.confirmed?"good":"topic"}">You · ${pair.confirmed?"Confirmed":"Pending"}</span><span class="tag ${pair.partner?"good":"topic"}">Partner · ${pair.partner?"Confirmed":"Pending"}</span></div>
+       <p>${pair.counted?"Aaj ka point mil gaya.":pair.confirmed?"Partner ki confirmation ka wait hai.":"Confirmation optional hai."} ${mine?Number(mine.points):0} / 7 days</p>
+       ${pair.confirmed?'<button class="outline" data-board="cancel">Withdraw today</button>':
+        unsafeForBoard()?'<p class="caution">Safety signal mila. Joint check-in paused hai.</p>':'<button class="primary" data-board="confirm">Review check-in</button>'}`}
+    <details id="showPassBox" ${displayPass?"open":""}><summary>Keep your private pass</summary><p class="micro">Refresh par pass isi tab mein rehta hai. Tab band karne se pehle future access aur removal ke liye apna pass password manager mein rakho. Ise partner ko bhi mat do.</p>
+    <button class="link" data-board="showPass">${displayPass?"Hide pass":"Reveal private pass"}</button>${displayPass?`<code class="passcode">${esc(pairPass)}</code>`:""}</details>
+    <button class="plain removePair" data-board="remove">Remove pair &amp; all check-ins</button>
+    </article>`;
+}
+function unsafeForBoard(){return !!report&&unsafe()}
+function renderWorld(){
+  const el=$("boardBody");
+  const local=server?.board==="local";
+  const notice=!server?.board?"Yeh standalone demo hai. ZIP extract karke Start-Dono.cmd se local pairing try karo. Worldwide access ke liye shared server chahiye.":
+   local?"Local test · Sirf is server ke test pairs yahan dikhte hain. Worldwide ranking ke liye sabko ek hi hosted server chahiye.":"Shared board · Is server ke sab participating couples yahan rank hote hain.";
+  el.innerHTML=`<div class="stack"><article class="card panel lilac stack">
+    ${server?.board!=="shared"?'<div class="workNotice"><strong>Under development</strong><span>Worldwide ranking abhi public nahi hai. '+(local?'Yahan local test kar sakte ho.':'Private leaderboard isi browser mein ready hai.')+'</span></div>':""}
+    <div class="row spread"><h2>Weekly couple challenge</h2><span class="tag good">Opt-in</span></div>
+    <p>${notice}</p>
+    <p>Ek UTC din mein 1 point, jab dono apne alag passes se practice confirm karein. Sirf alias, rank aur weekly days board par dikhenge. Personal score, naam aur chats yahan nahi bheje jaate.</p></article>
+    <div id="boardMessage" role="status" class="${boardError?"error":"micro"}">${esc(boardError)}</div>
+    ${server?.board?`<div class="grid2 boardWorld">${pairingUI()}${publicList()}</div>`:
+    '<div class="card panel stack"><h2>Private leaderboard available</h2><p>Basic feedback aur private progress yahin try kar sakte ho.</p><button class="outline" data-board="private">Open private board</button></div>'}
+    <p class="micro">Check-ins self-reported hain. Pass alag hain, real identity verify nahi hoti. Pair banane par random alias aur private pass ke hashes server par rahenge. Weekly check-ins Monday ko reset hote hain. Dono mein se koi bhi pair aur points hata sakta hai.</p></div>`;
+}
+$("boardBody").onclick=async e=>{
+  const button=e.target.closest("[data-board]");if(!button)return;
+  const a=button.dataset.board;
+  if(a==="chat"){pane(false);go("input");return}
+  if(a==="example"){go("input");replaceChat(Dono.samples[0].chat);analyze(false);go("board");return}
+  if(a==="insights"){go("insights");return}
+  if(a==="private"){openBoard("pair");return}
+  if(a==="train0"||a==="train1"){person=Number(a.at(-1));go("practice");return}
+  if(boardBusy){toast("Board update ho raha hai.");return}
+  if(a==="showPass"){displayPass=!displayPass;renderWorld();$("showPassBox")?.setAttribute("open","");return}
+  if(a==="copy"){
+    try{await navigator.clipboard.writeText(invitation);toast("Invite copied. Sirf partner ke saath share karo.")}
+    catch{toast("Invite code select karke copy karo.")}return;
+  }
+  if(a==="join"){const invite=$("inviteEntry").value.replace(/[\s-]/g,"");if(!/^[a-f0-9]{16}$/i.test(invite)){toast("16-character invite chahiye.");return}boardRequest("join",{invite});return}
+  if(a==="resume"){const key=$("resumePass").value.trim();if(!/^[A-Za-z0-9_-]{43}$/.test(key)){toast("43-character private pass check karo.");return}boardRequest("state",{key});return}
+  if(a==="refresh"){displayPass=false;boardRequest(pairPass?"state":"list");return}
+  if(a==="create"||a==="renew"||a==="cancel"){displayPass=false;boardRequest(a);return}
+  if(a==="remove"){confirmAction("Pair remove karein?","Dono ke passes aur is pair ke saare check-ins delete honge. Is action ko undo nahi kar sakte.","Remove pair",()=>boardRequest("leave"));return}
+  if(a==="confirm"&&boardData?.pair?.joined&&!unsafeForBoard()){
+    const next=(boardData.entries.find(t=>t.mine)?.points||0)+1;
+    confirmAction("Aaj ki practice confirm karein?",`Dono ke confirm karne par ${boardData.pair.alias} ke ${next} / 7 days aur rank ${server.board==="shared"?"shared board":"local test board"} par dikhenge. Tumhari confirmation partner ko dikhegi.${next===1?" Yeh pehli entry hogi.":""}`,"Confirm today",()=>boardRequest("confirm"));
+  }
+};
+"use strict";
+// A static file must never probe the host for services. Only our two servers
+// set a runtime marker when returning the page.
+const runtime=document.documentElement?.dataset?.dono||"offline";
+const inDesktop=runtime==="local"&&location.protocol==="http:"&&location.hostname==="127.0.0.1";
+const inSharedApp=runtime==="shared"&&location.protocol==="https:";
+const onPages=runtime==="pages"&&location.protocol==="https:";
+function guideToChat(dest){
+  if(sharing)pauseReading();
+  const saved=$("chat").value.trim();
+  const ready=saved&&!Dono.parse(saved).errors.length;
+  const canUseSample=!saved&&!audio&&!shot&&!recorder&&!loadingMic&&!$("transcript").value.trim();
+  const label=ready?"Analyse chat":canUseSample?"Try example":"Review chat";
+  show(dest==="insights"?"Chat insights":"Reply practice",
+    `<p>Yahan dono ke messages chahiye. ${ready?"Chat ready hai. Basic check isi browser mein chalega.":canUseSample?"Ek example se try karo ya apni chat paste karo.":"Chat mein dono ke naam aur messages check karo."}</p>
+    <div class="actions"><button id="startGuide" class="primary grow">${label}</button>${canUseSample?'<button id="enterOwn" class="outline grow">Paste chat</button>':""}</div>`);
+  const edit=()=>{dismiss();go("input");pane(false);$("chat").focus()};
+  if(canUseSample)$("enterOwn").onclick=edit;
+  $("startGuide").onclick=()=>{
+    edit();
+    if(canUseSample)replaceChat(Dono.samples[sample].chat);
+    if(ready||canUseSample){analyze(false);if(report&&dest==="practice")go("practice")}
+  };
+}
+const availability={
+  analyze:["AI analysis","Basic check se dono ke tone hints, examples aur personal feedback dekh sakte ho.","Use basic check",()=>{
+    pane(false);if($("chat").value.trim())analyze(false);else $("chat").focus();
+  }],
+  coach:["AI coach","Apna draft likho. Check draft se isi device par wording ka feedback milega.","Check my draft",()=>{
+    if($("entry").value.trim())submitDraft(false);else $("entry").focus();
+  }],
+  reply:["AI replies","Latest message likho. Basic mode mein teen editable replies milenge.","Try basic replies",()=>{
+    refreshReplies();$("incoming").focus();
+  }],
+  transcribe:["AI transcription","Voice note sun kar transcript manually likh sakte ho. Original audio upload nahi hoga.","Write transcript",()=>$("transcript").focus()],
+  extract:["AI screenshot reading","Message text manually likho. Har line ko Me: ya Partner: se shuru karo.","Enter text",()=>$("reviewShot").focus()],
+  ocr:["Windows text reader","Screenshot ke saath editable transcript box abhi bhi use kar sakte ho.","Enter text",()=>$("reviewShot").focus()],
+  share:["Live screen reading","WhatsApp, Instagram ya Messenger se latest message copy karke yahan paste karo. Automatic account sync available nahi hai.","Paste a message",()=>$("incoming").focus()],
+  mic:["Microphone","Is browser mein mic recording available nahi hai. Saved voice note add karne ke liye Upload audio use karo.","Choose audio",()=>$("uploadAudio").click()]
+};
+function repoHome(){
+  if(!onPages)return "";
+  const owner=location.hostname.match(/^([A-Za-z0-9-]+)\.github\.io$/i)?.[1];
+  const repo=location.pathname.split("/").filter(Boolean)[0];
+  if(!owner||!repo||!(/^[\w.-]+$/).test(repo)||repo==="index.html")return "";
+  return "https://github.com/"+owner+"/"+repo;
+}
+function projectLink(){
+  const home=repoHome();
+  return home?`<p><a href="${esc(home)}" rel="noopener noreferrer" target="_blank">Open the GitHub project</a> · Code → Download ZIP</p>`:"";
+}
+function explainFeature(kind){
+  const [name,hint,action,run]=availability[kind];
+  const windows=kind==="ocr"||kind==="share",mic=kind==="mic";
+  const title=mic?"Device support required":!inDesktop?"Under development":windows?"Windows support required":"Setup required";
+  const detail=windows?
+    "Automatic reading ke liye Windows par project ZIP extract karke Start-Dono.cmd kholo. Windows OCR chahiye. Live mode ke liye desktop Chrome ya Edge use karo.":
+    mic?"Mic access ke liye supported browser aur permission chahiye.":
+    "Online AI optional hai. Project download karke Windows mein Start-Dono-AI.cmd ya terminal mein python3 server.py --ask-key chalao. Apni API key sirf terminal mein daalo. Charges lag sakte hain.";
+  const where=!inDesktop&&!mic?"Browser-only version mein yeh feature abhi available nahi hai. ":"";
+  show(title,`<div class="featureDialog"><h3>${esc(name)}</h3><p>${esc(where+hint)}</p><p class="micro">${esc(detail)}</p>${projectLink()}<button class="primary" id="fallback">${esc(action)}</button></div>`);
+  $("fallback").onclick=()=>{dismiss();run()};
+}
+function featureGuide(){
+  const title=inDesktop?"Local app":inSharedApp?"Shared board":onPages?"Browser demo":"Offline app";
+  show("Feature guide",`<div class="featureDialog">
+  <span class="tag good">${title}</span>
+  <h3>Ready now</h3>
+  <p>Chat → Use this example → Analyse chat. Insights mein dono ka view dekho. Practice se draft check karo. Live reply mein ek message paste karke reply options chuno.</p>
+  <h3>Voice &amp; screenshots</h3>
+  <p>Audio sun kar ya screenshot dekh kar text manually add kar sakte ho. ${localAvailable()?"Read on Windows aur live window reading ke liye local OCR available hai.":"Automatic local reading ke liye Windows par Start-Dono.cmd chalao."}</p>
+  <h3>${configured()?"AI key configured":"Optional AI"}</h3>
+  <p>${configured()?"Approval ke baad API access check hoga. Models · "+esc(server.model)+" / "+esc(server.transcribe):"Windows par Start-Dono-AI.cmd ya Mac/Linux par python3 server.py --ask-key use karo. Apni key terminal mein enter karo."} Har online request se pehle dono ki permission chahiye. API charges lag sakte hain.</p>
+  <h3>${inSharedApp?"Shared leaderboard":"Under development"}</h3>
+  <p>${inSharedApp?"Worldwide mein sirf isi server ke pairs dikhte hain.":"Public worldwide ranking abhi live nahi hai. Private board available hai."} Social accounts ka direct sync available nahi hai.</p>${projectLink()}</div>`);
+}
+$("setup").onclick=featureGuide;
+$("saveOffline").hidden=!onPages;
+function refreshMode(){
+  $("status").textContent=configured()?"AI key configured":inDesktop?"Local mode · Features":onPages?"Browser demo · Features":"Feature guide";
+  for(const id of ["deep","cloudShot","transcribe","smartReplies"]){
+    $(id).classList.toggle("limited",!configured());
+    $(id).title=configured()?"Requires permission from both people":inDesktop?"Setup required · See local options":"Under development in browser mode · See available options";
+  }
+  refreshAvailability();
+  const home=repoHome();
+  $("openRepo").hidden=!home;
+  if(home)$("openRepo").href=home;
+}
+refreshMode();
+if(inDesktop||inSharedApp){
+  fetch("/status",{cache:"no-store",redirect:"error"}).then(r=>{
+    if(!r.ok)throw new Error("Status unavailable");
+    return r.json();
+  }).then(s=>{
+    if(s.board!==(inDesktop?"local":"shared"))throw new Error("Unknown mode");
+    server=inDesktop?s:{board:"shared",configured:false,localOCR:false};
+    refreshMode();
+    if(current==="board"&&boardTab==="world")openBoard("world");
+  }).catch(()=>{$("status").textContent="Service offline · Features"});
+}</script>
+</body>
+</html>

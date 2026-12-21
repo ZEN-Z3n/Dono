@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="hi-Latn" data-dono="offline">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<meta name="description" content="Review a two-person chat, see both perspectives and practise a kinder reply. Basic mode works offline without a login or API key.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='18' cy='20' r='16' fill='%236048cf'/%3E%3Ccircle cx='31' cy='28' r='15' fill='%23ff9974'/%3E%3C/svg%3E">
+<title>Dono · Conversation coach</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wide head">
+  <div class="brand"><svg width="45" height="38" viewBox="0 0 46 40" aria-hidden="true"><path fill="#6650d6" d="M15 3C6 3 1 8 1 16c0 4 2 7 5 10l-1 8 9-5c9 1 17-4 17-13S23 3 15 3Z"/><path fill="#ff9874" d="M31 10c8 0 14 5 14 13 0 4-2 8-6 10l1 6-8-4C22 36 16 30 16 23S22 10 31 10Z"/><path fill="#392e78" d="M30 10c3 8-2 17-12 19-6-9 2-18 12-19Z"/></svg>Dono</div>
+  <nav aria-label="Main"><button data-view="input" class="selected"><i data-icon="message"></i>Chat</button><button data-view="live"><i data-icon="live"></i>Live reply</button><button data-view="insights"><i data-icon="chart"></i>Insights</button><button data-view="practice"><i data-icon="target"></i>Practice</button><button data-view="board"><i data-icon="cup"></i>Leaderboard</button></nav>
+  <div class="preferences"><label for="language" class="langlabel">Reply in</label><select id="language" aria-label="Coach and reply language" title="Coach and reply language">
+   <option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="banglish">Banglish</option>
+  </select><button class="plain privacy" id="privacy" aria-label="Privacy"><i data-icon="shield"></i></button></div>
+</div></header>
+<main class="wide">
+<section id="input">
+ <div class="hero">
+ <div><h1>Ek chat, <em>do nazariye.</em></h1>
+ <p>Samjho kis baat se tension badhi aur agli baar kya keh sakte ho.</p></div>
+ <svg viewBox="0 0 330 146" class="mascots" role="img" aria-label="Two friendly speech bubbles listening to each other">
+ <g stroke="#312a4b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M8 75l9 -1m-7 -13 9 4m-1 -17 7 8m273-31-4 8m16 2-9 5m13 8h-10" fill="none"/>
+ <path d="M82 103q-2 14-11 23l-11-1q-11-2-11 5 0 6 24 4 10-7 15-25m30-6q2 18 9 23 19-1 17 6-1 5-21 2-13-6-14-24M219 96q1 16-9 28-14-2-16 5 0 6 20 3 12-10 13-27m32-7q4 19 16 24 16-5 17 2 0 5-18 7-16-6-22-28" fill="#312a4b"/>
+ <path d="M67 36C32 39 20 63 28 85c5 13 15 19 28 23l-5 15q14-2 28-12c31 2 64-1 72-29 8-24-12-43-35-46-16-3-34-2-49 0Z" fill="#b6a7ff"/>
+ <path d="M191 43q21-14 61-8c29 4 45 20 41 41q-2 17-21 26l4 14q-12-1-24-9c-33 3-63 3-76-17q-17-28 15-47Z" fill="#ffb398"/>
+ <g fill="#312a4b" stroke="none"><ellipse cx="95" cy="65" rx="3.4" ry="6.1"/><ellipse cx="121" cy="66" rx="3.4" ry="6.1"/><ellipse cx="198" cy="65" rx="3.3" ry="6"/><ellipse cx="225" cy="63" rx="3.3" ry="6"/></g>
+ <path d="M100 79q8 10 17-1m90-2q7 8 14-2" fill="none"/>
+ <path d="M56 78q-9 24-31 18m241-21q14 23 32 15M131 88q14 21 30 8m28-7q-9 18-26 7" fill="none" stroke-width="3.6"/>
+ <path d="M23 96l-6-5m8 5-8 2m281-8 7-7m-6 7 9 1" fill="none"/>
+ <path d="M162 38q-22-16-15-23 7-7 15 4 9-14 16-5 5 8-16 24Z" fill="#ff8664" stroke-width="2.2"/>
+ <path d="M77 76l-4 5m10-5-4 5m161-10-4 5m10-5-4 5" fill="none" stroke="#a65468" stroke-width="2"/>
+ <path d="M48 13q0 9-8 10 8 0 8 9 2-9 8-9-7-1-8-10Zm261 96q0 9-8 10 8 0 8 9 2-9 8-9-7-1-8-10Z" fill="#ffd677" stroke-width="1.8"/>
+ </g></svg>
+ </div>
+ <div class="workspace">
+  <div class="card editor">
+   <div class="tabs"><button id="textTab" class="selected"><i data-icon="message"></i>Paste chat</button><button id="imageTab"><i data-icon="image"></i>Screenshot</button><button id="voiceTab"><i data-icon="mic"></i>Voice note</button><button class="plain end" id="clear" aria-label="Clear"><i data-icon="trash"></i><span>Clear</span></button></div>
+   <div class="pad">
+    <div id="pastePane">
+     <div class="row spread"><label for="chat">Tumhari conversation</label><button class="link" id="import"><i data-icon="upload"></i>Import .txt</button></div>
+     <input type="file" hidden id="txtFile" accept=".txt,text/plain">
+     <textarea id="chat" dir="auto" spellcheck="false" autocomplete="off" placeholder="Har line par naam aur message likho…&#10;&#10;Mira: Tum badal gaye ho.&#10;Aarav: Aisa kyun laga?"></textarea>
+     <div class="row spread micro"><span id="format">Chat ya screenshot paste karo · Ctrl + V</span><span id="count">0 / 30,000</span></div>
+    </div>
+    <div id="imagePane" hidden>
+      <input type="file" id="picture" hidden accept="image/png,image/jpeg,image/webp">
+      <div id="drop" class="drop"><div><i data-icon="image"></i><h3>Paste a screenshot</h3><p>Ctrl + V ya drag &amp; drop · PNG, JPG, WebP</p></div><button class="outline" id="uploadShot">Choose image</button></div>
+      <div id="shotSource" hidden>
+        <div id="shotMount"></div>
+        <div class="row spread"><button id="readShot" class="outline">Read on Windows</button><button id="cloudShot" class="outline"><i data-icon="spark"></i>AI reading</button></div>
+        <p class="tinyline" id="imageStatus" role="status"></p>
+        <div class="row spread"><label for="reviewShot">Check speakers &amp; text</label><button class="link" id="reverse">Swap sides</button></div>
+        <textarea id="reviewShot" rows="5" spellcheck="false" autocomplete="off" placeholder="Partner: Tum badal gaye ho.&#10;Me: Aisa kyun laga?"></textarea>
+        <div class="actions"><button id="includeShot" class="primary">Add to chat</button><button id="shotReply" class="outline">Suggest reply</button><button class="plain" id="forgetShot">Remove</button></div>
+      </div>
+    </div>
+    <div id="voicePane" hidden>
+     <div class="row spread"><label for="speaker">Kiski awaaz hai?</label><span class="micro">Ek speaker per note</span></div>
+     <input type="text" id="speaker" list="speakers" maxlength="48" placeholder="Naam ya nickname" autocomplete="off"><datalist id="speakers"></datalist>
+     <input type="file" hidden id="audioFile" accept=".wav,.mp3,.mp4,.m4a,.webm,.ogg,.opus,.flac,.mpeg,.mpga,audio/*">
+     <div class="actions"><button id="uploadAudio" class="outline"><i data-icon="upload"></i>Upload audio</button><button class="outline" id="record"><i data-icon="mic"></i>Record</button><span class="micro" id="timer">Max 12 MB</span></div>
+     <div id="audioBox" hidden><audio controls id="player" preload="metadata"></audio><div class="micro" id="levels"></div><div class="row spread"><button id="transcribe" class="link"><i data-icon="spark"></i>AI transcript</button><button class="plain" id="removeAudio">Remove audio</button></div></div>
+     <label for="transcript">Transcript</label><textarea id="transcript" rows="3" placeholder="Audio sun kar likho ya AI transcript check karo…" spellcheck="false"></textarea>
+     <button class="primary" id="addNote"><i data-icon="plus"></i>Add to chat</button>
+    </div>
+    <div class="error" id="inputError" role="alert" hidden></div>
+    <div id="buttons">
+     <div class="actions"><button class="primary grow" id="analyze"><i data-icon="chart"></i>Analyse chat</button><button id="deep" class="outline grow"><i data-icon="spark"></i>AI analysis</button></div>
+     <div class="smallnote"><i data-icon="lock"></i><span>Basic check isi device par hota hai. Login ya API key ki zaroorat nahi hai.</span></div>
+    </div>
+   </div>
+  </div>
+  <aside class="sample card">
+   <div class="row spread"><h2>Example chat</h2><div class="pager"><button id="prev" aria-label="Previous example"><i data-icon="left"></i></button><button id="next" aria-label="Next example"><i data-icon="right"></i></button></div></div>
+   <div class="row sampleTitle"><span id="exampleName"></span><div id="dots"></div></div>
+   <div id="example" aria-live="polite"></div>
+   <button class="sampleAction" id="use"><i data-icon="copy"></i>Use this example</button>
+  </aside>
+ </div>
+</section>
+<section id="live" hidden>
+ <div class="title"><div><h1>Ab <em>kya bolun?</em></h1><p>Latest message se reply banao. Padh kar khud bhejo.</p></div><button class="outline" id="clearLive"><i data-icon="trash"></i>Clear live</button></div>
+ <div class="grid2 liveGrid">
+ <div class="stack">
+  <article class="card panel stack">
+    <div class="row spread"><h2>Live connection</h2><span class="tag topic" id="liveBadge">Off</span></div>
+    <div id="connectPanel" class="stack">
+     <p>WhatsApp, Instagram, Messenger ya kisi aur app ka chat tab ya window chuno. Dono aur chat ko side by side rakho.</p>
+     <p class="micro" id="ocrHint">Auto reading ke liye Windows par Start-Dono.cmd kholo. Text paste se bhi replies milenge.</p>
+     <div class="options" id="shareOptions"><label><input type="checkbox" id="shareA" autocomplete="off">Meri permission hai.</label><label><input type="checkbox" id="shareB" autocomplete="off">Doosre partner ki bhi permission hai.</label></div>
+     <button class="primary" id="connect"><i data-icon="live"></i>Share chat window</button>
+     <p class="micro">Sirf isi chat ko khula rakho. Koi login ya auto-send nahi. App badalne se pehle sharing stop karo.</p>
+    </div>
+    <div id="liveSource" hidden>
+      <div class="row spread"><button class="outline" id="pauseLive">Pause</button><button class="stop" id="stopLive"><i data-icon="stop"></i>Stop sharing</button></div>
+      <video id="stream" muted playsinline hidden></video>
+      <div id="liveMount"></div>
+      <label for="side">Partner ke messages</label><select id="side"><option value="left">Left side</option><option value="right">Right side</option></select>
+      <div class="actions"><button class="primary" id="follow">Start live reading</button><button class="link" id="oneFrame">Read once</button></div>
+      <p class="micro">Windows par selected area hi locally padha jaayega. Background mein reading pause hogi. Live session 10 min mein band hoga.</p>
+    </div>
+    <div id="liveStatus" class="micro" role="status"></div>
+  </article>
+  <article class="card panel stack">
+   <div class="row spread"><label for="incoming">Partner ka latest message</label><button class="link" id="exampleLive">Try example</button></div>
+   <textarea id="incoming" maxlength="2500" rows="3" autocomplete="off" spellcheck="false" placeholder="Tum badal gaye ho…"></textarea>
+   <details><summary>Context add karo <span class="micro">· optional for AI</span></summary><textarea rows="3" id="background" maxlength="5000" spellcheck="false" autocomplete="off" placeholder="Sirf relevant baat likho."></textarea></details>
+   <p class="micro">Message edit karte hi auto reading pause hogi. Check kar lo ki yeh partner ka hi message hai.</p>
+  </article>
+ </div>
+ <div class="stack">
+  <article class="card panel lilac stack">
+   <div class="row spread"><h2>Reply options</h2><span id="replyMode" class="tag topic">Basic</span></div>
+   <div class="stack" id="suggestions" aria-live="polite"></div>
+   <button class="primary" id="smartReplies"><i data-icon="spark"></i>Ask AI for replies</button>
+   <p class="micro">Basic suggestions isi device par bante hain. AI ko sirf tumhara reviewed text aur optional context dono ki permission se jaata hai.</p>
+  </article>
+  <article class="card panel stack"><label for="chosen">Your draft</label>
+   <textarea rows="3" maxlength="2500" id="chosen" autocomplete="off" spellcheck="false" placeholder="Ek suggestion chuno ya apna reply likho…"></textarea>
+   <span id="draftTone" class="micro"></span>
+   <button id="copyReply" class="outline"><i data-icon="copy"></i>Copy reply</button>
+  </article>
+ </div>
+ </div>
+</section>
+<div id="cropHome" hidden><div id="cropEditor">
+  <p class="micro" id="cropHelp">Drag karke sirf message bubbles select karo. Dono taraf ke bubbles rakho, baaki naam aur details hatao.</p>
+  <canvas id="cropCanvas" aria-label="Drag to select the message area"></canvas>
+  <div class="row spread"><button id="resetCrop" class="link">Reset crop</button><span class="micro" id="region"></span></div>
+  <details><summary>Crop controls</summary><div class="ranges">
+    <label>Left<input type="range" id="leftEdge" value="0" min="0" max="96"></label><label>Right<input type="range" id="rightEdge" value="100" min="4" max="100"></label>
+    <label>Top<input type="range" id="topEdge" value="0" min="0" max="96"></label><label>Bottom<input type="range" id="bottomEdge" value="100" min="4" max="100"></label>
+  </div></details>
+</div></div>
+<section id="insights" hidden></section>
+<section id="practice" hidden></section>
+<section id="board" hidden>
+ <div class="title"><div><h1>Growing <em>together.</em></h1><p>Apni conversation se seekho. Ek team ki tarah practice karo.</p></div>
+ <div class="switcher" id="boardSwitch"><button id="pairTab" class="selected">Private</button><button id="worldTab">Worldwide</button></div></div>
+ <div id="boardBody"></div>
+</section>
+<footer><span id="languageHint">Coach &amp; replies · Hinglish</span><div class="footerLinks"><a id="openRepo" hidden target="_blank" rel="noopener noreferrer">GitHub</a><a id="saveOffline" hidden download="Dono.html" href="./index.html">Download offline</a><button class="plain" id="setup"><i data-icon="settings"></i><span id="status">Feature guide</span></button></div></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="row spread"><h2 id="modalTitle"></h2><button id="close" class="plain" aria-label="Close"><i data-icon="x"></i></button></div><div id="modalBody"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script>/*CORE*/</script>
+<script>/*UI*/</script>
+</body>
+</html>
