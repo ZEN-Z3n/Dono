@@ -1,5 +1,13 @@
 # Publish Dono on GitHub
 
+## Update the live website
+
+[Dono is live on GitHub Pages](https://zen-z3n.github.io/Dono/). This repository publishes the root of the `gh-pages` branch. The source and downloadable project stay on `main`. Updating `main` alone does not change the live website.
+
+1. Build and run the [checks](README.md#development) on `main`. Commit the generated files with the source changes.
+2. Copy `docs/index.html` and `docs/.nojekyll` from that release to the root of a separate checkout of `gh-pages`. Keep the filenames `index.html` and `.nojekyll`.
+3. Review, commit and push the changed web files to `gh-pages`. Check the [Pages deployment](https://github.com/ZEN-Z3n/Dono/actions) and try **Use this example → Analyse chat** on the live site.
+
 ## Upload the repository
 
 Create an empty GitHub repository. You can choose any name, for example `Dono`. For the commands below, avoid adding a starter README, license or .gitignore during repository creation. Select visibility based on who should see the source code.
@@ -29,7 +37,7 @@ git push -u origin main
 
 If you already have a remote with commits, integrate your changes on a branch and review the differences. Do not overwrite existing history. If the account lacks permission to push a workflow, use GitHub's normal sign-in and grant the appropriate repository access.
 
-## Enable the browser demo
+## Enable the browser demo in a new fork
 
 1. Open the repository's **Settings → Pages**.
 2. Under **Build and deployment**, choose **Deploy from a branch**.

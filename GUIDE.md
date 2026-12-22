@@ -1,12 +1,12 @@
 # Dono kaise use karein
 
-[English quick start](README.md) · [Hosting aur GitHub setup](PUBLISH.md)
+**[Dono online kholo](https://zen-z3n.github.io/Dono/)** · [English quick start](README.md) · [Hosting aur GitHub setup](PUBLISH.md)
 
 ## Do minute mein try karo
 
 **Naye options** · Upar ke selector mein Hinglish, English, हिन्दी, বাংলা ya Banglish choose karo. Ye naye practice replies, Live reply suggestions aur online AI feedback ki language control karta hai. Interface aur basic report ki explanations Hinglish/English mein hain. Existing messages, transcripts aur purane reports translate nahi hote.
 
-1. ZIP extract karo. **Dono.html** ko Chrome ya Edge mein kholo.
+1. Phone ya laptop par [Dono online kholo](https://zen-z3n.github.io/Dono/). Basic check browser mein hota hai. Offline use ke liye neeche **Download offline** dabao ya project ZIP extract karke **Dono.html** kholo.
 2. **Use this example** aur phir **Analyse chat** dabao. Mira aur Aarav ka example sirf demo hai.
 3. **Dono** mein message counts, concern, green flags aur common topics dekho. Kisi naam par click karke personal feedback kholo.
 4. **Practice** mein original line ko apne words mein likho. **Check draft** se wording par feedback milega. Partner ko koi message nahi jaata.

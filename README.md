@@ -2,6 +2,8 @@
 
 # Dono
 
+**[Open Dono online](https://zen-z3n.github.io/Dono/)** · [Download the project ZIP](https://github.com/ZEN-Z3n/Dono/archive/refs/heads/main.zip)
+
 Review a two-person conversation from both sides, practise a reply and decide what to send yourself. The interface uses Hinglish and English. Draft suggestions are available in Hinglish, English, हिन्दी, বাংলা and Banglish.
 
 **Works offline. No sign-in, installation or API key needed for basic mode.**
@@ -10,10 +12,11 @@ Review a two-person conversation from both sides, practise a reply and decide wh
 
 ## Try it in a minute
 
-1. On GitHub, choose **Code → Download ZIP** and extract it.
-2. Double-click **[Dono.html](Dono.html)** in the extracted folder.
-3. Choose **Use this example → Analyse chat**. Select a name to see the original line, how it could come across and a possible rewrite.
-4. Open **Practice** to check your own wording, or **Live reply → Try example** for three editable drafts.
+1. [Open the website](https://zen-z3n.github.io/Dono/) on your phone or computer. Basic analysis runs in your browser.
+2. Choose **Use this example → Analyse chat**. Select a name to see the original line, how it could come across and a possible rewrite.
+3. Open **Practice** to check your own wording, or **Live reply → Try example** for three editable drafts.
+
+For offline use, choose **Download offline** at the bottom of the website or extract the project ZIP and open `Dono.html`. Optional online AI features require the local app and your own API key.
 
 Try this fictional exchange if you want to paste your own sample.
 
@@ -30,7 +33,7 @@ Dono looks for visible wording such as blame, dismissal or listening. It can sug
 
 | Mode | How to start | What works |
 | --- | --- | --- |
-| Offline or GitHub Pages | Open `Dono.html` locally, or visit the published demo | Paste chat, import a UTF-8 text file, review both views, practise replies, copy drafts and see private milestones |
+| Offline or GitHub Pages | Open `Dono.html` locally, or [use Dono online](https://zen-z3n.github.io/Dono/) | Paste chat, import a UTF-8 text file, review both views, practise replies, copy drafts and see private milestones |
 | Local app | Windows users can double-click `Start-Dono.cmd`. On macOS or Linux, run `python3 server.py` | Basic features and a local two-tab leaderboard. Windows also offers OCR and optional screen reading with supported language packs and browsers |
 | Optional online AI | Windows users can double-click `Start-Dono-AI.cmd`. On macOS or Linux, run `python3 server.py --ask-key` | AI feedback, screenshot extraction, voice transcription and contextual replies after both people approve each request |
 
